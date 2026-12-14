@@ -1,0 +1,534 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ml:MLDGMetadata xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://example.org/mldg-mm MLDG_MM.xsd">
+  <ml:MLContext>
+    <ml:ContextIdentifier>EXP_PURCHASE_PREDICTION</ml:ContextIdentifier>
+    <ml:Name>Customer purchase prediction</ml:Name>
+    <ml:ContextKind>EXPERIMENT</ml:ContextKind>
+    <ml:Description>Synthetic metadata example for an e-commerce purchase prediction experiment.</ml:Description>
+    <ml:CreatedAt>2026-12-01T08:00:00Z</ml:CreatedAt>
+  </ml:MLContext>
+  <ml:DMMMSnapshot>
+    <ml:SnapshotIdentifier>S1</ml:SnapshotIdentifier>
+    <ml:LogicalSnapshotSeriesIdentifier>CUSTOMER_METADATA</ml:LogicalSnapshotSeriesIdentifier>
+    <ml:Version>1</ml:Version>
+    <ml:CreatedAt>2026-12-01T08:10:00Z</ml:CreatedAt>
+    <ml:SchemaVersion>0.4.1</ml:SchemaVersion>
+    <ml:SHA256>218a25e0bb2078f0ccb7ec69530cd22ecf9a7634738a509bda5cdf0bdb020558</ml:SHA256>
+    <ml:RegistrationStatus>REGISTERED</ml:RegistrationStatus>
+    <dmmm:DMMMMetadata xsi:schemaLocation="https://example.org/dmmm DMMM_Core.xsd">
+      <dmmm:AttributeType>
+        <dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier>
+        <dmmm:AttributeTypeDescription>Text values</dmmm:AttributeTypeDescription>
+      </dmmm:AttributeType>
+      <dmmm:AttributeType>
+        <dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier>
+        <dmmm:AttributeTypeDescription>Numeric values</dmmm:AttributeTypeDescription>
+      </dmmm:AttributeType>
+      <dmmm:Domain>
+        <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        <dmmm:DomainDescription>Textual business identifiers (non-empty metadata definition)</dmmm:DomainDescription>
+        <dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier>
+      </dmmm:Domain>
+      <dmmm:Domain>
+        <dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier>
+        <dmmm:DomainDescription>Nonnegative money</dmmm:DomainDescription>
+        <dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier>
+      </dmmm:Domain>
+      <dmmm:Entity>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:GlobalEntityDescription>Customer logical record</dmmm:GlobalEntityDescription>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Customer identity</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Total spend</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+      </dmmm:Entity>
+      <dmmm:Entity>
+        <dmmm:EntityIdentifier>ORDER</dmmm:EntityIdentifier>
+        <dmmm:GlobalEntityDescription>Orders</dmmm:GlobalEntityDescription>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>order_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Order identity</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Customer FK concept (not implemented as FOREIGN IDENTIFIER)</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+      </dmmm:Entity>
+      <dmmm:DataModel>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:DataModelDescription>Purchase prediction input perspective</dmmm:DataModelDescription>
+        <dmmm:DataModelOwner>DATA_SCIENCE_TEAM</dmmm:DataModelOwner>
+      </dmmm:DataModel>
+      <dmmm:DataModelEntity>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:DataModelEntityDescription>Customer feature source</dmmm:DataModelEntityDescription>
+      </dmmm:DataModelEntity>
+      <dmmm:DataModelAttribute>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier>
+        <dmmm:DataModelAttributeDescription>Candidate ML feature</dmmm:DataModelAttributeDescription>
+      </dmmm:DataModelAttribute>
+      <dmmm:DataModelAttribute>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+        <dmmm:DataModelAttributeDescription>Customer identifier, not a training feature</dmmm:DataModelAttributeDescription>
+      </dmmm:DataModelAttribute>
+      <dmmm:Relationship>
+        <dmmm:DominantEntityIdentifier>CUSTOMER</dmmm:DominantEntityIdentifier>
+        <dmmm:DependentEntityIdentifier>ORDER</dmmm:DependentEntityIdentifier>
+        <dmmm:RelationshipIdentifier>PLACES</dmmm:RelationshipIdentifier>
+        <dmmm:RelationshipVerbalPhrase>Customer places Order</dmmm:RelationshipVerbalPhrase>
+        <dmmm:RelationshipDescription>Customer-order conceptual association</dmmm:RelationshipDescription>
+        <dmmm:DependentCardinalityMinimum>0</dmmm:DependentCardinalityMinimum>
+        <dmmm:DominantCardinalityMinimum>1</dmmm:DominantCardinalityMinimum>
+        <dmmm:DependentCardinalityMaximum>100</dmmm:DependentCardinalityMaximum>
+      </dmmm:Relationship>
+    </dmmm:DMMMMetadata>
+  </ml:DMMMSnapshot>
+  <ml:DMMMSnapshot>
+    <ml:SnapshotIdentifier>S2</ml:SnapshotIdentifier>
+    <ml:LogicalSnapshotSeriesIdentifier>CUSTOMER_METADATA</ml:LogicalSnapshotSeriesIdentifier>
+    <ml:Version>2</ml:Version>
+    <ml:CreatedAt>2026-12-02T08:10:00Z</ml:CreatedAt>
+    <ml:SchemaVersion>0.4.1</ml:SchemaVersion>
+    <ml:SHA256>8205bd6ebe1e95820490f103e11534f538840135b09a8c215d8c41cf7818e93a</ml:SHA256>
+    <ml:RegistrationStatus>REGISTERED</ml:RegistrationStatus>
+    <dmmm:DMMMMetadata xsi:schemaLocation="https://example.org/dmmm DMMM_Core.xsd">
+      <dmmm:AttributeType>
+        <dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier>
+        <dmmm:AttributeTypeDescription>Text values</dmmm:AttributeTypeDescription>
+      </dmmm:AttributeType>
+      <dmmm:AttributeType>
+        <dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier>
+        <dmmm:AttributeTypeDescription>Numeric values</dmmm:AttributeTypeDescription>
+      </dmmm:AttributeType>
+      <dmmm:Domain>
+        <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        <dmmm:DomainDescription>Textual business identifiers (non-empty metadata definition)</dmmm:DomainDescription>
+        <dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier>
+      </dmmm:Domain>
+      <dmmm:Domain>
+        <dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier>
+        <dmmm:DomainDescription>Nonnegative money</dmmm:DomainDescription>
+        <dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier>
+      </dmmm:Domain>
+      <dmmm:Entity>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:GlobalEntityDescription>Customer logical record; clarified for second metadata release</dmmm:GlobalEntityDescription>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Customer identity</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Total spend</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+      </dmmm:Entity>
+      <dmmm:Entity>
+        <dmmm:EntityIdentifier>ORDER</dmmm:EntityIdentifier>
+        <dmmm:GlobalEntityDescription>Orders</dmmm:GlobalEntityDescription>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>order_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Order identity</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+        <dmmm:Attribute>
+          <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+          <dmmm:GlobalAttributeDescription>Customer FK concept (not implemented as FOREIGN IDENTIFIER)</dmmm:GlobalAttributeDescription>
+          <dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier>
+        </dmmm:Attribute>
+      </dmmm:Entity>
+      <dmmm:DataModel>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:DataModelDescription>Purchase prediction input perspective</dmmm:DataModelDescription>
+        <dmmm:DataModelOwner>DATA_SCIENCE_TEAM</dmmm:DataModelOwner>
+      </dmmm:DataModel>
+      <dmmm:DataModelEntity>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:DataModelEntityDescription>Customer feature source</dmmm:DataModelEntityDescription>
+      </dmmm:DataModelEntity>
+      <dmmm:DataModelAttribute>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier>
+        <dmmm:DataModelAttributeDescription>Candidate ML feature</dmmm:DataModelAttributeDescription>
+      </dmmm:DataModelAttribute>
+      <dmmm:DataModelAttribute>
+        <dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier>
+        <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier>
+        <dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier>
+        <dmmm:DataModelAttributeDescription>Customer identifier, not a training feature</dmmm:DataModelAttributeDescription>
+      </dmmm:DataModelAttribute>
+      <dmmm:Relationship>
+        <dmmm:DominantEntityIdentifier>CUSTOMER</dmmm:DominantEntityIdentifier>
+        <dmmm:DependentEntityIdentifier>ORDER</dmmm:DependentEntityIdentifier>
+        <dmmm:RelationshipIdentifier>PLACES</dmmm:RelationshipIdentifier>
+        <dmmm:RelationshipVerbalPhrase>Customer places Order</dmmm:RelationshipVerbalPhrase>
+        <dmmm:RelationshipDescription>Customer-order conceptual association</dmmm:RelationshipDescription>
+        <dmmm:DependentCardinalityMinimum>0</dmmm:DependentCardinalityMinimum>
+        <dmmm:DominantCardinalityMinimum>1</dmmm:DominantCardinalityMinimum>
+        <dmmm:DependentCardinalityMaximum>100</dmmm:DependentCardinalityMaximum>
+      </dmmm:Relationship>
+    </dmmm:DMMMMetadata>
+  </ml:DMMMSnapshot>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>DS_V1</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>CUSTOMER_DATASET</ml:LogicalArtifactIdentifier>
+    <ml:Version>1</ml:Version>
+    <ml:ArtifactKind>DATASET</ml:ArtifactKind>
+    <ml:ArtifactOrigin>EXTERNAL</ml:ArtifactOrigin>
+    <ml:Name>Customer Training Dataset v1</ml:Name>
+    <ml:URI>urn:mldg:demo:dataset:v1</ml:URI>
+    <ml:CreatedAt>2026-12-01T08:30:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:DatasetBinding>
+      <ml:SnapshotRef>S1</ml:SnapshotRef>
+      <ml:DataModelRef>ML_PURCHASE_DATA</ml:DataModelRef>
+    </ml:DatasetBinding>
+  </ml:MLArtifact>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>MODEL_V1</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>PURCHASE_MODEL</ml:LogicalArtifactIdentifier>
+    <ml:Version>1</ml:Version>
+    <ml:ArtifactKind>TRAINED_MODEL</ml:ArtifactKind>
+    <ml:ArtifactOrigin>LOCAL</ml:ArtifactOrigin>
+    <ml:Name>Purchase Prediction Model v1</ml:Name>
+    <ml:URI>urn:mldg:demo:model:v1</ml:URI>
+    <ml:CreatedAt>2026-12-01T10:00:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+  </ml:MLArtifact>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>DS_V2</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>CUSTOMER_DATASET</ml:LogicalArtifactIdentifier>
+    <ml:Version>2</ml:Version>
+    <ml:ArtifactKind>DATASET</ml:ArtifactKind>
+    <ml:ArtifactOrigin>EXTERNAL</ml:ArtifactOrigin>
+    <ml:Name>Customer Training Dataset v2</ml:Name>
+    <ml:URI>urn:mldg:demo:dataset:v2</ml:URI>
+    <ml:CreatedAt>2026-12-02T08:30:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:DatasetBinding>
+      <ml:SnapshotRef>S2</ml:SnapshotRef>
+      <ml:DataModelRef>ML_PURCHASE_DATA</ml:DataModelRef>
+    </ml:DatasetBinding>
+  </ml:MLArtifact>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>DS_PREP_V1</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>PREPARED_CUSTOMER_DATASET</ml:LogicalArtifactIdentifier>
+    <ml:Version>1</ml:Version>
+    <ml:ArtifactKind>DATASET</ml:ArtifactKind>
+    <ml:ArtifactOrigin>LOCAL</ml:ArtifactOrigin>
+    <ml:Name>Prepared customer dataset v1</ml:Name>
+    <ml:URI>urn:mldg:demo:ds_prep_v1</ml:URI>
+    <ml:CreatedAt>2026-12-02T08:50:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:DatasetBinding>
+      <ml:SnapshotRef>S2</ml:SnapshotRef>
+      <ml:DataModelRef>ML_PURCHASE_DATA</ml:DataModelRef>
+    </ml:DatasetBinding>
+  </ml:MLArtifact>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>MODEL_V2</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>PURCHASE_MODEL</ml:LogicalArtifactIdentifier>
+    <ml:Version>2</ml:Version>
+    <ml:ArtifactKind>TRAINED_MODEL</ml:ArtifactKind>
+    <ml:ArtifactOrigin>LOCAL</ml:ArtifactOrigin>
+    <ml:Name>Purchase prediction model v2</ml:Name>
+    <ml:URI>urn:mldg:demo:model_v2</ml:URI>
+    <ml:CreatedAt>2026-12-02T10:00:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+  </ml:MLArtifact>
+  <ml:MLArtifact>
+    <ml:ArtifactIdentifier>EVAL_RESULT_002</ml:ArtifactIdentifier>
+    <ml:LogicalArtifactIdentifier>PURCHASE_EVALUATION</ml:LogicalArtifactIdentifier>
+    <ml:Version>1</ml:Version>
+    <ml:ArtifactKind>EVALUATION_RESULT</ml:ArtifactKind>
+    <ml:ArtifactOrigin>LOCAL</ml:ArtifactOrigin>
+    <ml:Name>Synthetic model evaluation result</ml:Name>
+    <ml:URI>urn:mldg:demo:eval_result_002</ml:URI>
+    <ml:CreatedAt>2026-12-02T10:30:00Z</ml:CreatedAt>
+    <ml:LifecycleStatus>ACTIVE</ml:LifecycleStatus>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+  </ml:MLArtifact>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>TRAIN_001</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>MODEL_TRAINING</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-01T09:00:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-01T10:00:00Z</ml:EndTime>
+    <ml:Description>Synthetic example of completed model training.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>PREP_002</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>DATA_PREPARATION</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-02T08:40:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-02T08:50:00Z</ml:EndTime>
+    <ml:Description>Synthetic data preparation run for lifecycle demonstration.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>TRAIN_002</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>MODEL_TRAINING</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-02T09:00:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-02T10:00:00Z</ml:EndTime>
+    <ml:Description>Synthetic model training run for lifecycle demonstration.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>EVAL_002</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>MODEL_EVALUATION</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-02T10:15:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-02T10:30:00Z</ml:EndTime>
+    <ml:Description>Synthetic model evaluation run for lifecycle demonstration.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_INPUT_001</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>TRAIN_001</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-01T09:00:00Z</ml:EventTime>
+    <ml:Port>training_data</ml:Port>
+    <ml:UsageCoverage>COMPLETE</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_OUTPUT_001</ml:EventIdentifier>
+    <ml:ArtifactRef>MODEL_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>TRAIN_001</ml:ExecutionRef>
+    <ml:Direction>OUTPUT</ml:Direction>
+    <ml:EventTime>2026-12-01T10:00:00Z</ml:EventTime>
+    <ml:Port>trained_model</ml:Port>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_PREP_INPUT</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_V2</ml:ArtifactRef>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T08:40:00Z</ml:EventTime>
+    <ml:UsageCoverage>COMPLETE</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_PREP_OUTPUT</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_PREP_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+    <ml:Direction>OUTPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T08:50:00Z</ml:EventTime>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_TRAIN2_INPUT</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_PREP_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>TRAIN_002</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T09:00:00Z</ml:EventTime>
+    <ml:UsageCoverage>COMPLETE</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_TRAIN2_OUTPUT</ml:EventIdentifier>
+    <ml:ArtifactRef>MODEL_V2</ml:ArtifactRef>
+    <ml:ExecutionRef>TRAIN_002</ml:ExecutionRef>
+    <ml:Direction>OUTPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T10:00:00Z</ml:EventTime>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_EVAL_DATA</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_PREP_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>EVAL_002</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T10:15:00Z</ml:EventTime>
+    <ml:UsageCoverage>UNKNOWN</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_EVAL_MODEL</ml:EventIdentifier>
+    <ml:ArtifactRef>MODEL_V2</ml:ArtifactRef>
+    <ml:ExecutionRef>EVAL_002</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T10:15:00Z</ml:EventTime>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_EVAL_OUTPUT</ml:EventIdentifier>
+    <ml:ArtifactRef>EVAL_RESULT_002</ml:ArtifactRef>
+    <ml:ExecutionRef>EVAL_002</ml:ExecutionRef>
+    <ml:Direction>OUTPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T10:30:00Z</ml:EventTime>
+  </ml:MLEvent>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_ID_V1</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_V1</ml:DatasetArtifactRef>
+    <ml:FieldName>customer_id</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_ID</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>STRING</ml:DatatypeName>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_SPEND_V1</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_V1</ml:DatasetArtifactRef>
+    <ml:FieldName>total_spending</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_SPEND</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>DECIMAL</ml:DatatypeName>
+    <ml:Precision>12</ml:Precision>
+    <ml:Scale>2</ml:Scale>
+    <ml:Unit>TRY</ml:Unit>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_ID_V2</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_V2</ml:DatasetArtifactRef>
+    <ml:FieldName>customer_id</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_ID</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>STRING</ml:DatatypeName>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_SPEND_V2</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_V2</ml:DatasetArtifactRef>
+    <ml:FieldName>total_spending</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_SPEND</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>STRING</ml:DatatypeName>
+    <ml:Unit>TRY</ml:Unit>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_ID_PREP</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_PREP_V1</ml:DatasetArtifactRef>
+    <ml:FieldName>customer_id</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_ID</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>STRING</ml:DatatypeName>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetField>
+    <ml:FieldIdentifier>F_SPEND_PREP</ml:FieldIdentifier>
+    <ml:DatasetArtifactRef>DS_PREP_V1</ml:DatasetArtifactRef>
+    <ml:FieldName>total_spending</ml:FieldName>
+    <ml:LogicalFieldIdentifier>LF_SPEND</ml:LogicalFieldIdentifier>
+    <ml:DatatypeScheme>MLDG_BASIC_V1</ml:DatatypeScheme>
+    <ml:DatatypeName>DECIMAL</ml:DatatypeName>
+    <ml:Precision>12</ml:Precision>
+    <ml:Scale>2</ml:Scale>
+    <ml:Unit>TRY</ml:Unit>
+    <ml:Nullable>false</ml:Nullable>
+  </ml:DatasetField>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_ID_V1</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_ID_V1</ml:TargetFieldRef>
+    <ml:DMMMSource>
+      <ml:SnapshotRef>S1</ml:SnapshotRef>
+      <ml:DataModelIdentifier>ML_PURCHASE_DATA</ml:DataModelIdentifier>
+      <ml:EntityIdentifier>CUSTOMER</ml:EntityIdentifier>
+      <ml:AttributeIdentifier>customer_id</ml:AttributeIdentifier>
+    </ml:DMMMSource>
+    <ml:TransformationKind>DIRECT</ml:TransformationKind>
+  </ml:DatasetMapping>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_SPEND_V1</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_SPEND_V1</ml:TargetFieldRef>
+    <ml:DMMMSource>
+      <ml:SnapshotRef>S1</ml:SnapshotRef>
+      <ml:DataModelIdentifier>ML_PURCHASE_DATA</ml:DataModelIdentifier>
+      <ml:EntityIdentifier>CUSTOMER</ml:EntityIdentifier>
+      <ml:AttributeIdentifier>total_spending</ml:AttributeIdentifier>
+    </ml:DMMMSource>
+    <ml:TransformationKind>DIRECT</ml:TransformationKind>
+  </ml:DatasetMapping>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_ID_V2</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_ID_V2</ml:TargetFieldRef>
+    <ml:DMMMSource>
+      <ml:SnapshotRef>S2</ml:SnapshotRef>
+      <ml:DataModelIdentifier>ML_PURCHASE_DATA</ml:DataModelIdentifier>
+      <ml:EntityIdentifier>CUSTOMER</ml:EntityIdentifier>
+      <ml:AttributeIdentifier>customer_id</ml:AttributeIdentifier>
+    </ml:DMMMSource>
+    <ml:TransformationKind>DIRECT</ml:TransformationKind>
+  </ml:DatasetMapping>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_SPEND_V2</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_SPEND_V2</ml:TargetFieldRef>
+    <ml:DMMMSource>
+      <ml:SnapshotRef>S2</ml:SnapshotRef>
+      <ml:DataModelIdentifier>ML_PURCHASE_DATA</ml:DataModelIdentifier>
+      <ml:EntityIdentifier>CUSTOMER</ml:EntityIdentifier>
+      <ml:AttributeIdentifier>total_spending</ml:AttributeIdentifier>
+    </ml:DMMMSource>
+    <ml:TransformationKind>CAST</ml:TransformationKind>
+    <ml:TransformationDescription>Source monetary value represented as text in dataset v2 (synthetic declaration).</ml:TransformationDescription>
+  </ml:DatasetMapping>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_ID_PREP</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_ID_PREP</ml:TargetFieldRef>
+    <ml:SourceFieldRef>F_ID_V2</ml:SourceFieldRef>
+    <ml:TransformationKind>DIRECT</ml:TransformationKind>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+  </ml:DatasetMapping>
+  <ml:DatasetMapping>
+    <ml:MappingIdentifier>MAP_SPEND_PREP</ml:MappingIdentifier>
+    <ml:TargetFieldRef>F_SPEND_PREP</ml:TargetFieldRef>
+    <ml:SourceFieldRef>F_SPEND_V2</ml:SourceFieldRef>
+    <ml:TransformationKind>CAST</ml:TransformationKind>
+    <ml:TransformationDescription>Synthetic declaration: parse monetary text to decimal; actual conversion not executed.</ml:TransformationDescription>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+  </ml:DatasetMapping>
+  <ml:AttributeUsage>
+    <ml:UsageIdentifier>USE_SPEND_001</ml:UsageIdentifier>
+    <ml:FieldRef>F_SPEND_V1</ml:FieldRef>
+    <ml:ExecutionRef>TRAIN_001</ml:ExecutionRef>
+    <ml:InputEventRef>EV_INPUT_001</ml:InputEventRef>
+    <ml:UsageRole>FEATURE</ml:UsageRole>
+    <ml:ExpectedDatatypeScheme>MLDG_BASIC_V1</ml:ExpectedDatatypeScheme>
+    <ml:ExpectedDatatypeName>DECIMAL</ml:ExpectedDatatypeName>
+  </ml:AttributeUsage>
+<ml:AttributeUsage>
+    <ml:UsageIdentifier>USE_ID_PREP</ml:UsageIdentifier>
+    <ml:FieldRef>F_ID_V2</ml:FieldRef>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+    <ml:InputEventRef>EV_PREP_INPUT</ml:InputEventRef>
+    <ml:UsageRole>OTHER</ml:UsageRole>
+    <ml:ExpectedDatatypeScheme>MLDG_BASIC_V1</ml:ExpectedDatatypeScheme>
+    <ml:ExpectedDatatypeName>STRING</ml:ExpectedDatatypeName>
+  </ml:AttributeUsage>
+<ml:AttributeUsage>
+    <ml:UsageIdentifier>USE_SPEND_PREP</ml:UsageIdentifier>
+    <ml:FieldRef>F_SPEND_V2</ml:FieldRef>
+    <ml:ExecutionRef>PREP_002</ml:ExecutionRef>
+    <ml:InputEventRef>EV_PREP_INPUT</ml:InputEventRef>
+    <ml:UsageRole>OTHER</ml:UsageRole>
+    <ml:ExpectedDatatypeScheme>MLDG_BASIC_V1</ml:ExpectedDatatypeScheme>
+    <ml:ExpectedDatatypeName>STRING</ml:ExpectedDatatypeName>
+  </ml:AttributeUsage>
+<ml:AttributeUsage>
+    <ml:UsageIdentifier>USE_SPEND_TRAIN2</ml:UsageIdentifier>
+    <ml:FieldRef>F_SPEND_PREP</ml:FieldRef>
+    <ml:ExecutionRef>TRAIN_002</ml:ExecutionRef>
+    <ml:InputEventRef>EV_TRAIN2_INPUT</ml:InputEventRef>
+    <ml:UsageRole>FEATURE</ml:UsageRole>
+    <ml:ExpectedDatatypeScheme>MLDG_BASIC_V1</ml:ExpectedDatatypeScheme>
+    <ml:ExpectedDatatypeName>DECIMAL</ml:ExpectedDatatypeName>
+  </ml:AttributeUsage>
+</ml:MLDGMetadata>

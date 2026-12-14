@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/dmmm" elementFormDefault="qualified" version="0.4.1">
+  <xs:annotation>
+    <xs:documentation>Tozer 1999 Appendix B: selected eight-entity subset. RELATIONSHIP-&gt;FOREIGN IDENTIFIER deferred. XML serialization (nested ENTITY/ATTRIBUTE) is a design choice. XSD 1.0 plus cross-reference validator.</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="IdentifierType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NonNegativeIntegerType">
+    <xs:restriction base="xs:nonNegativeInteger"/>
+  </xs:simpleType>
+  <xs:complexType name="AttributeType">
+    <xs:sequence>
+      <xs:element name="AttributeIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="GlobalAttributeDescription" type="xs:string"/>
+      <xs:element name="DomainIdentifier" type="dmmm:IdentifierType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="EntityType">
+    <xs:sequence>
+      <xs:element name="EntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="GlobalEntityDescription" type="xs:string"/>
+      <xs:element name="Attribute" type="dmmm:AttributeType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AttributeTypeDefinition">
+    <xs:sequence>
+      <xs:element name="AttributeTypeIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="AttributeTypeDescription" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DomainType">
+    <xs:sequence>
+      <xs:element name="DomainIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DomainDescription" type="xs:string"/>
+      <xs:element name="AttributeTypeIdentifier" type="dmmm:IdentifierType"/>
+      <!-- Optional value checking uses a required pair: entity + attribute. -->
+      <xs:sequence minOccurs="0">
+        <xs:element name="ValueCheckingEntityIdentifier" type="dmmm:IdentifierType"/>
+        <xs:element name="ValueCheckingAttributeIdentifier" type="dmmm:IdentifierType"/>
+      </xs:sequence>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DataModelType">
+    <xs:sequence>
+      <xs:element name="DataModelIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DataModelDescription" type="xs:string"/>
+      <xs:element name="DataModelOwner" type="dmmm:IdentifierType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DataModelEntityType">
+    <xs:sequence>
+      <xs:element name="DataModelIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="EntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DataModelEntityDescription" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DataModelAttributeType">
+    <xs:sequence>
+      <xs:element name="DataModelIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="EntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="AttributeIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DataModelAttributeDescription" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="RelationshipType">
+    <xs:sequence>
+      <xs:element name="DominantEntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DependentEntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="RelationshipIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="RelationshipVerbalPhrase" type="xs:string"/>
+      <xs:element name="RelationshipDescription" type="xs:string"/>
+      <xs:element name="DependentCardinalityMinimum" type="xs:nonNegativeInteger"/>
+      <xs:element name="DominantCardinalityMinimum" type="xs:nonNegativeInteger"/>
+      <xs:element name="DependentCardinalityMaximum" type="xs:positiveInteger" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DMMMMetadata">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AttributeType" type="dmmm:AttributeTypeDefinition" minOccurs="1" maxOccurs="unbounded"/>
+        <xs:element name="Domain" type="dmmm:DomainType" minOccurs="1" maxOccurs="unbounded"/>
+        <xs:element name="Entity" type="dmmm:EntityType" minOccurs="1" maxOccurs="unbounded">
+          <xs:unique name="AttributeIdentifierUniqueWithinEntity">
+            <xs:selector xpath="dmmm:Attribute"/>
+            <xs:field xpath="dmmm:AttributeIdentifier"/>
+          </xs:unique>
+        </xs:element>
+        <xs:element name="DataModel" type="dmmm:DataModelType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="DataModelEntity" type="dmmm:DataModelEntityType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="DataModelAttribute" type="dmmm:DataModelAttributeType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Relationship" type="dmmm:RelationshipType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:key name="AttributeTypeKey">
+      <xs:selector xpath="dmmm:AttributeType"/>
+      <xs:field xpath="dmmm:AttributeTypeIdentifier"/>
+    </xs:key>
+    <xs:key name="DomainKey">
+      <xs:selector xpath="dmmm:Domain"/>
+      <xs:field xpath="dmmm:DomainIdentifier"/>
+    </xs:key>
+    <xs:key name="EntityKey">
+      <xs:selector xpath="dmmm:Entity"/>
+      <xs:field xpath="dmmm:EntityIdentifier"/>
+    </xs:key>
+    <xs:key name="DataModelKey">
+      <xs:selector xpath="dmmm:DataModel"/>
+      <xs:field xpath="dmmm:DataModelIdentifier"/>
+    </xs:key>
+    <xs:key name="ModelEntityKey">
+      <xs:selector xpath="dmmm:DataModelEntity"/>
+      <xs:field xpath="dmmm:DataModelIdentifier"/>
+      <xs:field xpath="dmmm:EntityIdentifier"/>
+    </xs:key>
+    <xs:key name="ModelAttributeKey">
+      <xs:selector xpath="dmmm:DataModelAttribute"/>
+      <xs:field xpath="dmmm:DataModelIdentifier"/>
+      <xs:field xpath="dmmm:EntityIdentifier"/>
+      <xs:field xpath="dmmm:AttributeIdentifier"/>
+    </xs:key>
+    <xs:key name="RelationshipKey">
+      <xs:selector xpath="dmmm:Relationship"/>
+      <xs:field xpath="dmmm:DominantEntityIdentifier"/>
+      <xs:field xpath="dmmm:DependentEntityIdentifier"/>
+      <xs:field xpath="dmmm:RelationshipIdentifier"/>
+    </xs:key>
+    <xs:keyref name="DomainToType" refer="dmmm:AttributeTypeKey">
+      <xs:selector xpath="dmmm:Domain"/>
+      <xs:field xpath="dmmm:AttributeTypeIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="AttributeToDomain" refer="dmmm:DomainKey">
+      <xs:selector xpath="dmmm:Entity/dmmm:Attribute"/>
+      <xs:field xpath="dmmm:DomainIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="ModelEntityToModel" refer="dmmm:DataModelKey">
+      <xs:selector xpath="dmmm:DataModelEntity"/>
+      <xs:field xpath="dmmm:DataModelIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="ModelEntityToEntity" refer="dmmm:EntityKey">
+      <xs:selector xpath="dmmm:DataModelEntity"/>
+      <xs:field xpath="dmmm:EntityIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="ModelAttributeToModelEntity" refer="dmmm:ModelEntityKey">
+      <xs:selector xpath="dmmm:DataModelAttribute"/>
+      <xs:field xpath="dmmm:DataModelIdentifier"/>
+      <xs:field xpath="dmmm:EntityIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="RelationshipToDominant" refer="dmmm:EntityKey">
+      <xs:selector xpath="dmmm:Relationship"/>
+      <xs:field xpath="dmmm:DominantEntityIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="RelationshipToDependent" refer="dmmm:EntityKey">
+      <xs:selector xpath="dmmm:Relationship"/>
+      <xs:field xpath="dmmm:DependentEntityIdentifier"/>
+    </xs:keyref>
+    <xs:keyref name="DomainValueCheckToEntity" refer="dmmm:EntityKey">
+      <xs:selector xpath="dmmm:Domain"/>
+      <xs:field xpath="dmmm:ValueCheckingEntityIdentifier"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,352 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/mldg-mm" elementFormDefault="qualified" version="0.3">
+  <xs:annotation>
+    <xs:documentation>MLDG-MM v0.3 — E01–E08; lifecycle and provenance semantic profile; local profile informed by MLMD, ISO/IEC 11179, 8183, PROV and OpenLineage. Reuses DMMM IdentifierType and DMMMMetadata. Not normative ISO conformance.</xs:documentation>
+  </xs:annotation>
+  <xs:import namespace="https://example.org/dmmm" schemaLocation="DMMM_Core.xsd"/>
+  <xs:simpleType name="ArtifactKindEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="DATASET"/>
+      <xs:enumeration value="TRAINED_MODEL"/>
+      <xs:enumeration value="EVALUATION_RESULT"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ArtifactOriginEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="EXTERNAL"/>
+      <xs:enumeration value="LOCAL"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="LifecycleStatusEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="ACTIVE"/>
+      <xs:enumeration value="RETIRED"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExecutionTypeEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="DATA_ACQUISITION"/>
+      <xs:enumeration value="DATA_PREPARATION"/>
+      <xs:enumeration value="DATA_VALIDATION"/>
+      <xs:enumeration value="MODEL_TRAINING"/>
+      <xs:enumeration value="MODEL_EVALUATION"/>
+      <xs:enumeration value="MONITORING"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExecutionStatusEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="PLANNED"/>
+      <xs:enumeration value="RUNNING"/>
+      <xs:enumeration value="COMPLETED"/>
+      <xs:enumeration value="FAILED"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ContextKindEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="PROJECT"/>
+      <xs:enumeration value="EXPERIMENT"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DirectionEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="INPUT"/>
+      <xs:enumeration value="OUTPUT"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="UsageCoverageEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="COMPLETE"/>
+      <xs:enumeration value="PARTIAL"/>
+      <xs:enumeration value="UNKNOWN"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NonEmptyText">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="MLArtifactType">
+    <xs:sequence>
+      <xs:element name="ArtifactIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="LogicalArtifactIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="Version" type="xs:positiveInteger"/>
+      <xs:element name="ArtifactKind" type="ml:ArtifactKindEnum"/>
+      <xs:element name="ArtifactOrigin" type="ml:ArtifactOriginEnum"/>
+      <xs:element name="Name" type="ml:NonEmptyText"/>
+      <xs:element name="URI" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="CreatedAt" type="xs:dateTime"/>
+      <xs:element name="LifecycleStatus" type="ml:LifecycleStatusEnum"/>
+      <xs:element name="ContextRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DatasetBinding" type="ml:DatasetBindingType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MLExecutionType">
+    <xs:sequence>
+      <xs:element name="ExecutionIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="ContextRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ExecutionType" type="ml:ExecutionTypeEnum"/>
+      <xs:element name="Status" type="ml:ExecutionStatusEnum"/>
+      <xs:element name="StartTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="EndTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="Description" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MLEventType">
+    <xs:sequence>
+      <xs:element name="EventIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="ArtifactRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ExecutionRef" type="dmmm:IdentifierType"/>
+      <xs:element name="Direction" type="ml:DirectionEnum"/>
+      <xs:element name="EventTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="Port" type="ml:NonEmptyText" minOccurs="0"/>
+      <xs:element name="UsageCoverage" type="ml:UsageCoverageEnum" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MLContextType">
+    <xs:sequence>
+      <xs:element name="ContextIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="Name" type="ml:NonEmptyText"/>
+      <xs:element name="ContextKind" type="ml:ContextKindEnum"/>
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="CreatedAt" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="RegistrationStatusEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="REGISTERED"/>
+      <xs:enumeration value="RETIRED"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DatatypeSchemeEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="MLDG_BASIC_V1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DatatypeNameEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="STRING"/>
+      <xs:enumeration value="INTEGER"/>
+      <xs:enumeration value="DECIMAL"/>
+      <xs:enumeration value="FLOAT"/>
+      <xs:enumeration value="BOOLEAN"/>
+      <xs:enumeration value="DATE"/>
+      <xs:enumeration value="DATETIME"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TransformationKindEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="DIRECT"/>
+      <xs:enumeration value="CAST"/>
+      <xs:enumeration value="DERIVED"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="UsageRoleEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="FEATURE"/>
+      <xs:enumeration value="LABEL"/>
+      <xs:enumeration value="FILTER"/>
+      <xs:enumeration value="OTHER"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SHA256Type">
+    <xs:restriction base="xs:token">
+      <xs:length value="64"/>
+      <xs:pattern value="[0-9a-f]{64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="DatasetBindingType">
+    <xs:sequence>
+      <xs:element name="SnapshotRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DataModelRef" type="dmmm:IdentifierType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DMMMSnapshotType">
+    <xs:sequence>
+      <xs:element name="SnapshotIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="LogicalSnapshotSeriesIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="Version" type="xs:positiveInteger"/>
+      <xs:element name="CreatedAt" type="xs:dateTime"/>
+      <xs:element name="SchemaVersion" type="ml:NonEmptyText"/>
+      <xs:element name="SHA256" type="ml:SHA256Type"/>
+      <xs:element name="RegistrationStatus" type="ml:RegistrationStatusEnum"/>
+      <xs:element ref="dmmm:DMMMMetadata"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DatasetFieldType">
+    <xs:sequence>
+      <xs:element name="FieldIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DatasetArtifactRef" type="dmmm:IdentifierType"/>
+      <xs:element name="FieldName" type="ml:NonEmptyText"/>
+      <xs:element name="LogicalFieldIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="DatatypeScheme" type="ml:DatatypeSchemeEnum"/>
+      <xs:element name="DatatypeName" type="ml:DatatypeNameEnum"/>
+      <xs:element name="Precision" type="xs:positiveInteger" minOccurs="0"/>
+      <xs:element name="Scale" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="Length" type="xs:positiveInteger" minOccurs="0"/>
+      <xs:element name="Unit" type="ml:NonEmptyText" minOccurs="0"/>
+      <xs:element name="Nullable" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DMMMSourceType">
+    <xs:sequence>
+      <xs:element name="SnapshotRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DataModelIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="EntityIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="AttributeIdentifier" type="dmmm:IdentifierType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DatasetMappingType">
+    <xs:sequence>
+      <xs:element name="MappingIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="TargetFieldRef" type="dmmm:IdentifierType"/>
+      <xs:choice>
+        <xs:element name="DMMMSource" type="ml:DMMMSourceType"/>
+        <xs:element name="SourceFieldRef" type="dmmm:IdentifierType"/>
+      </xs:choice>
+      <xs:element name="TransformationKind" type="ml:TransformationKindEnum"/>
+      <xs:element name="TransformationDescription" type="xs:string" minOccurs="0"/>
+      <xs:element name="ExecutionRef" type="dmmm:IdentifierType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AttributeUsageType">
+    <xs:sequence>
+      <xs:element name="UsageIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="FieldRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ExecutionRef" type="dmmm:IdentifierType"/>
+      <xs:element name="InputEventRef" type="dmmm:IdentifierType"/>
+      <xs:element name="UsageRole" type="ml:UsageRoleEnum"/>
+      <xs:element name="ExpectedDatatypeScheme" type="ml:DatatypeSchemeEnum" minOccurs="0"/>
+      <xs:element name="ExpectedDatatypeName" type="ml:DatatypeNameEnum" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MLDGMetadata">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MLContext" type="ml:MLContextType" minOccurs="1" maxOccurs="unbounded"/>
+        <xs:element name="DMMMSnapshot" type="ml:DMMMSnapshotType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="MLArtifact" type="ml:MLArtifactType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="MLExecution" type="ml:MLExecutionType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="MLEvent" type="ml:MLEventType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="DatasetField" type="ml:DatasetFieldType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="DatasetMapping" type="ml:DatasetMappingType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="AttributeUsage" type="ml:AttributeUsageType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <xs:key name="ContextKey">
+      <xs:selector xpath="ml:MLContext"/>
+      <xs:field xpath="ml:ContextIdentifier"/>
+    </xs:key>
+    <xs:key name="ArtifactKey">
+      <xs:selector xpath="ml:MLArtifact"/>
+      <xs:field xpath="ml:ArtifactIdentifier"/>
+    </xs:key>
+    <xs:key name="ExecutionKey">
+      <xs:selector xpath="ml:MLExecution"/>
+      <xs:field xpath="ml:ExecutionIdentifier"/>
+    </xs:key>
+    <xs:key name="EventKey">
+      <xs:selector xpath="ml:MLEvent"/>
+      <xs:field xpath="ml:EventIdentifier"/>
+    </xs:key>
+    <xs:key name="SnapshotKey">
+      <xs:selector xpath="ml:DMMMSnapshot"/>
+      <xs:field xpath="ml:SnapshotIdentifier"/>
+    </xs:key>
+    <xs:key name="FieldKey">
+      <xs:selector xpath="ml:DatasetField"/>
+      <xs:field xpath="ml:FieldIdentifier"/>
+    </xs:key>
+    <xs:key name="MappingKey">
+      <xs:selector xpath="ml:DatasetMapping"/>
+      <xs:field xpath="ml:MappingIdentifier"/>
+    </xs:key>
+    <xs:key name="UsageKey">
+      <xs:selector xpath="ml:AttributeUsage"/>
+      <xs:field xpath="ml:UsageIdentifier"/>
+    </xs:key>
+    <xs:unique name="ArtifactFamilyVersion">
+      <xs:selector xpath="ml:MLArtifact"/>
+      <xs:field xpath="ml:LogicalArtifactIdentifier"/>
+      <xs:field xpath="ml:Version"/>
+    </xs:unique>
+    <xs:unique name="EventTuple">
+      <xs:selector xpath="ml:MLEvent"/>
+      <xs:field xpath="ml:ArtifactRef"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+      <xs:field xpath="ml:Direction"/>
+    </xs:unique>
+    <xs:unique name="SnapshotSeriesVersion">
+      <xs:selector xpath="ml:DMMMSnapshot"/>
+      <xs:field xpath="ml:LogicalSnapshotSeriesIdentifier"/>
+      <xs:field xpath="ml:Version"/>
+    </xs:unique>
+    <xs:unique name="FieldNameWithinDataset">
+      <xs:selector xpath="ml:DatasetField"/>
+      <xs:field xpath="ml:DatasetArtifactRef"/>
+      <xs:field xpath="ml:FieldName"/>
+    </xs:unique>
+    <xs:unique name="LogicalFieldWithinDataset">
+      <xs:selector xpath="ml:DatasetField"/>
+      <xs:field xpath="ml:DatasetArtifactRef"/>
+      <xs:field xpath="ml:LogicalFieldIdentifier"/>
+    </xs:unique>
+    <xs:unique name="UsageTuple">
+      <xs:selector xpath="ml:AttributeUsage"/>
+      <xs:field xpath="ml:InputEventRef"/>
+      <xs:field xpath="ml:FieldRef"/>
+      <xs:field xpath="ml:UsageRole"/>
+    </xs:unique>
+    <xs:keyref name="ArtifactToContext" refer="ml:ContextKey">
+      <xs:selector xpath="ml:MLArtifact"/>
+      <xs:field xpath="ml:ContextRef"/>
+    </xs:keyref>
+    <xs:keyref name="ExecutionToContext" refer="ml:ContextKey">
+      <xs:selector xpath="ml:MLExecution"/>
+      <xs:field xpath="ml:ContextRef"/>
+    </xs:keyref>
+    <xs:keyref name="EventToArtifact" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:MLEvent"/>
+      <xs:field xpath="ml:ArtifactRef"/>
+    </xs:keyref>
+    <xs:keyref name="EventToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:MLEvent"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="BindingToSnapshot" refer="ml:SnapshotKey">
+      <xs:selector xpath="ml:MLArtifact/ml:DatasetBinding"/>
+      <xs:field xpath="ml:SnapshotRef"/>
+    </xs:keyref>
+    <xs:keyref name="FieldToArtifact" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:DatasetField"/>
+      <xs:field xpath="ml:DatasetArtifactRef"/>
+    </xs:keyref>
+    <xs:keyref name="MappingToTarget" refer="ml:FieldKey">
+      <xs:selector xpath="ml:DatasetMapping"/>
+      <xs:field xpath="ml:TargetFieldRef"/>
+    </xs:keyref>
+    <xs:keyref name="MappingToSourceField" refer="ml:FieldKey">
+      <xs:selector xpath="ml:DatasetMapping"/>
+      <xs:field xpath="ml:SourceFieldRef"/>
+    </xs:keyref>
+    <xs:keyref name="MappingToSnapshot" refer="ml:SnapshotKey">
+      <xs:selector xpath="ml:DatasetMapping/ml:DMMMSource"/>
+      <xs:field xpath="ml:SnapshotRef"/>
+    </xs:keyref>
+    <xs:keyref name="MappingToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:DatasetMapping"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="UsageToField" refer="ml:FieldKey">
+      <xs:selector xpath="ml:AttributeUsage"/>
+      <xs:field xpath="ml:FieldRef"/>
+    </xs:keyref>
+    <xs:keyref name="UsageToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:AttributeUsage"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="UsageToEvent" refer="ml:EventKey">
+      <xs:selector xpath="ml:AttributeUsage"/>
+      <xs:field xpath="ml:InputEventRef"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

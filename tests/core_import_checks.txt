@@ -1,0 +1,4 @@
+PASS | DMMM_Valid.xml | original DMMM XSD validation
+PASS | DMMM_Valid_With_ValueCheck.xml | original DMMM XSD validation
+PASS | missing DMMM_Core.xsd | domain compilation fails: unresolved imported IdentifierType
+3/3 ancillary checks passed

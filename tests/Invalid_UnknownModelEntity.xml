@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmmm:DMMMMetadata xmlns:dmmm="https://example.org/dmmm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://example.org/dmmm DMMM_Core_v0_4.xsd">
+  <dmmm:AttributeType><dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier><dmmm:AttributeTypeDescription>Text values</dmmm:AttributeTypeDescription></dmmm:AttributeType>
+  <dmmm:AttributeType><dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier><dmmm:AttributeTypeDescription>Numeric values</dmmm:AttributeTypeDescription></dmmm:AttributeType>
+  <dmmm:Domain><dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier><dmmm:DomainDescription>Positive business identifiers</dmmm:DomainDescription><dmmm:AttributeTypeIdentifier>TEXT</dmmm:AttributeTypeIdentifier></dmmm:Domain>
+  <dmmm:Domain><dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier><dmmm:DomainDescription>Nonnegative money</dmmm:DomainDescription><dmmm:AttributeTypeIdentifier>NUMBER</dmmm:AttributeTypeIdentifier></dmmm:Domain>
+  <dmmm:Entity>
+    <dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier><dmmm:GlobalEntityDescription>Customer logical record</dmmm:GlobalEntityDescription>
+    <dmmm:Attribute><dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier><dmmm:GlobalAttributeDescription>Customer identity</dmmm:GlobalAttributeDescription><dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier></dmmm:Attribute>
+    <dmmm:Attribute><dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier><dmmm:GlobalAttributeDescription>Total spend</dmmm:GlobalAttributeDescription><dmmm:DomainIdentifier>NONNEGATIVE_DECIMAL</dmmm:DomainIdentifier></dmmm:Attribute>
+  </dmmm:Entity>
+  <dmmm:Entity>
+    <dmmm:EntityIdentifier>ORDER</dmmm:EntityIdentifier><dmmm:GlobalEntityDescription>Orders</dmmm:GlobalEntityDescription>
+    <dmmm:Attribute><dmmm:AttributeIdentifier>order_id</dmmm:AttributeIdentifier><dmmm:GlobalAttributeDescription>Order identity</dmmm:GlobalAttributeDescription><dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier></dmmm:Attribute>
+    <dmmm:Attribute><dmmm:AttributeIdentifier>customer_id</dmmm:AttributeIdentifier><dmmm:GlobalAttributeDescription>Customer FK concept (not implemented as FOREIGN IDENTIFIER)</dmmm:GlobalAttributeDescription><dmmm:DomainIdentifier>ID_DOMAIN</dmmm:DomainIdentifier></dmmm:Attribute>
+  </dmmm:Entity>
+  <dmmm:DataModel><dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier><dmmm:DataModelDescription>Purchase prediction input perspective</dmmm:DataModelDescription><dmmm:DataModelOwner>DATA_SCIENCE_TEAM</dmmm:DataModelOwner></dmmm:DataModel>
+  <dmmm:DataModelEntity><dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier><dmmm:EntityIdentifier>CUSTOMER</dmmm:EntityIdentifier><dmmm:DataModelEntityDescription>Customer feature source</dmmm:DataModelEntityDescription></dmmm:DataModelEntity>
+  <dmmm:DataModelAttribute><dmmm:DataModelIdentifier>ML_PURCHASE_DATA</dmmm:DataModelIdentifier><dmmm:EntityIdentifier>ORDER</dmmm:EntityIdentifier><dmmm:AttributeIdentifier>total_spending</dmmm:AttributeIdentifier><dmmm:DataModelAttributeDescription>Candidate ML feature</dmmm:DataModelAttributeDescription></dmmm:DataModelAttribute>
+  <dmmm:Relationship><dmmm:DominantEntityIdentifier>CUSTOMER</dmmm:DominantEntityIdentifier><dmmm:DependentEntityIdentifier>ORDER</dmmm:DependentEntityIdentifier><dmmm:RelationshipIdentifier>PLACES</dmmm:RelationshipIdentifier><dmmm:RelationshipVerbalPhrase>Customer places Order</dmmm:RelationshipVerbalPhrase><dmmm:RelationshipDescription>Customer-order conceptual association</dmmm:RelationshipDescription><dmmm:DependentCardinalityMinimum>0</dmmm:DependentCardinalityMinimum><dmmm:DominantCardinalityMinimum>1</dmmm:DominantCardinalityMinimum><dmmm:DependentCardinalityMaximum>100</dmmm:DependentCardinalityMaximum></dmmm:Relationship>
+</dmmm:DMMMMetadata>
