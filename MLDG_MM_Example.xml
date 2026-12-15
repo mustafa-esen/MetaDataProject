@@ -305,6 +305,33 @@
     <ml:EndTime>2026-12-02T10:30:00Z</ml:EndTime>
     <ml:Description>Synthetic model evaluation run for lifecycle demonstration.</ml:Description>
   </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>VALIDATE_001</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>DATA_VALIDATION</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-01T08:35:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-01T08:45:00Z</ml:EndTime>
+    <ml:Description>Synthetic quality assessment run; no real data was read.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>VALIDATE_002</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>DATA_VALIDATION</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-02T08:31:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-02T08:39:00Z</ml:EndTime>
+    <ml:Description>Synthetic quality assessment run; no real data was read.</ml:Description>
+  </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>VALIDATE_003</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>DATA_VALIDATION</ml:ExecutionType>
+    <ml:Status>COMPLETED</ml:Status>
+    <ml:StartTime>2026-12-02T08:51:00Z</ml:StartTime>
+    <ml:EndTime>2026-12-02T08:59:00Z</ml:EndTime>
+    <ml:Description>Synthetic quality assessment run; no real data was read.</ml:Description>
+  </ml:MLExecution>
   <ml:MLEvent>
     <ml:EventIdentifier>EV_INPUT_001</ml:EventIdentifier>
     <ml:ArtifactRef>DS_V1</ml:ArtifactRef>
@@ -373,6 +400,33 @@
     <ml:ExecutionRef>EVAL_002</ml:ExecutionRef>
     <ml:Direction>OUTPUT</ml:Direction>
     <ml:EventTime>2026-12-02T10:30:00Z</ml:EventTime>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_VALID_001</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>VALIDATE_001</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-01T08:35:00Z</ml:EventTime>
+    <ml:Port>validation_data</ml:Port>
+    <ml:UsageCoverage>UNKNOWN</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_VALID_002</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_V2</ml:ArtifactRef>
+    <ml:ExecutionRef>VALIDATE_002</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T08:31:00Z</ml:EventTime>
+    <ml:Port>validation_data</ml:Port>
+    <ml:UsageCoverage>UNKNOWN</ml:UsageCoverage>
+  </ml:MLEvent>
+  <ml:MLEvent>
+    <ml:EventIdentifier>EV_VALID_003</ml:EventIdentifier>
+    <ml:ArtifactRef>DS_PREP_V1</ml:ArtifactRef>
+    <ml:ExecutionRef>VALIDATE_003</ml:ExecutionRef>
+    <ml:Direction>INPUT</ml:Direction>
+    <ml:EventTime>2026-12-02T08:51:00Z</ml:EventTime>
+    <ml:Port>validation_data</ml:Port>
+    <ml:UsageCoverage>UNKNOWN</ml:UsageCoverage>
   </ml:MLEvent>
   <ml:DatasetField>
     <ml:FieldIdentifier>F_ID_V1</ml:FieldIdentifier>
@@ -531,4 +585,136 @@
     <ml:ExpectedDatatypeScheme>MLDG_BASIC_V1</ml:ExpectedDatatypeScheme>
     <ml:ExpectedDatatypeName>DECIMAL</ml:ExpectedDatatypeName>
   </ml:AttributeUsage>
+<ml:QualityMetric>
+    <ml:MetricIdentifier>MET_COMPLETENESS</ml:MetricIdentifier>
+    <ml:Name>Non-missing ratio</ml:Name>
+    <ml:QualityCharacteristic>COMPLETENESS</ml:QualityCharacteristic>
+    <ml:MeasurementMethod>NON_MISSING_RATIO_V1</ml:MeasurementMethod>
+    <ml:Unit>RATIO</ml:Unit>
+    <ml:MethodVersion>1</ml:MethodVersion>
+    <ml:Description>Non-null and nonblank values / expected rows; local CSV policy.</ml:Description>
+  </ml:QualityMetric>
+  <ml:QualityMetric>
+    <ml:MetricIdentifier>MET_DOMAIN_MATCH</ml:MetricIdentifier>
+    <ml:Name>Nonnegative decimal ratio</ml:Name>
+    <ml:QualityCharacteristic>DOMAIN_CONFORMANCE</ml:QualityCharacteristic>
+    <ml:MeasurementMethod>DOMAIN_MATCH_RATIO_V1</ml:MeasurementMethod>
+    <ml:Unit>RATIO</ml:Unit>
+    <ml:MethodVersion>1</ml:MethodVersion>
+    <ml:Description>Finite parseable decimal values &gt;= 0 / expected rows; missing values do not conform; local rule for total_spending.</ml:Description>
+  </ml:QualityMetric>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_COMP_001</ml:RuleIdentifier>
+    <ml:MetricRef>MET_COMPLETENESS</ml:MetricRef>
+    <ml:DatasetRef>DS_V1</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_V1</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum completeness for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_DOMAIN_001</ml:RuleIdentifier>
+    <ml:MetricRef>MET_DOMAIN_MATCH</ml:MetricRef>
+    <ml:DatasetRef>DS_V1</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_V1</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum domain conformance for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_COMP_002</ml:RuleIdentifier>
+    <ml:MetricRef>MET_COMPLETENESS</ml:MetricRef>
+    <ml:DatasetRef>DS_V2</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_V2</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum completeness for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_DOMAIN_002</ml:RuleIdentifier>
+    <ml:MetricRef>MET_DOMAIN_MATCH</ml:MetricRef>
+    <ml:DatasetRef>DS_V2</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_V2</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum domain conformance for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_COMP_003</ml:RuleIdentifier>
+    <ml:MetricRef>MET_COMPLETENESS</ml:MetricRef>
+    <ml:DatasetRef>DS_PREP_V1</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_PREP</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum completeness for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityRule>
+    <ml:RuleIdentifier>QR_DOMAIN_003</ml:RuleIdentifier>
+    <ml:MetricRef>MET_DOMAIN_MATCH</ml:MetricRef>
+    <ml:DatasetRef>DS_PREP_V1</ml:DatasetRef>
+    <ml:FieldRef>F_SPEND_PREP</ml:FieldRef>
+    <ml:Operator>GE</ml:Operator>
+    <ml:Threshold>0.99</ml:Threshold>
+    <ml:Description>Local minimum domain conformance for total_spending.</ml:Description>
+  </ml:QualityRule>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_COMP_001</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_COMP_001</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_001</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-01T08:44:00Z</ml:AssessedAt>
+    <ml:Numerator>1000</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>1</ml:MeasuredValue>
+    <ml:Result>PASS</ml:Result>
+  </ml:QualityAssessment>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_DOMAIN_001</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_DOMAIN_001</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_001</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-01T08:44:00Z</ml:AssessedAt>
+    <ml:Numerator>1000</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>1</ml:MeasuredValue>
+    <ml:Result>PASS</ml:Result>
+  </ml:QualityAssessment>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_COMP_002</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_COMP_002</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_002</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-02T08:38:00Z</ml:AssessedAt>
+    <ml:Numerator>980</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>0.98</ml:MeasuredValue>
+    <ml:Result>FAIL</ml:Result>
+  </ml:QualityAssessment>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_DOMAIN_002</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_DOMAIN_002</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_002</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-02T08:38:00Z</ml:AssessedAt>
+    <ml:Numerator>970</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>0.97</ml:MeasuredValue>
+    <ml:Result>FAIL</ml:Result>
+  </ml:QualityAssessment>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_COMP_003</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_COMP_003</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_003</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-02T08:58:00Z</ml:AssessedAt>
+    <ml:Numerator>997</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>0.997</ml:MeasuredValue>
+    <ml:Result>PASS</ml:Result>
+  </ml:QualityAssessment>
+  <ml:QualityAssessment>
+    <ml:AssessmentIdentifier>QA_DOMAIN_003</ml:AssessmentIdentifier>
+    <ml:RuleRef>QR_DOMAIN_003</ml:RuleRef>
+    <ml:ExecutionRef>VALIDATE_003</ml:ExecutionRef>
+    <ml:AssessedAt>2026-12-02T08:58:00Z</ml:AssessedAt>
+    <ml:Numerator>995</ml:Numerator>
+    <ml:Denominator>1000</ml:Denominator>
+    <ml:MeasuredValue>0.995</ml:MeasuredValue>
+    <ml:Result>PASS</ml:Result>
+  </ml:QualityAssessment>
 </ml:MLDGMetadata>

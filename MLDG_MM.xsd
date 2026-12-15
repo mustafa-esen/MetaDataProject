@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/mldg-mm" elementFormDefault="qualified" version="0.3">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/mldg-mm" elementFormDefault="qualified" version="0.4">
   <xs:annotation>
-    <xs:documentation>MLDG-MM v0.3 — E01–E08; lifecycle and provenance semantic profile; local profile informed by MLMD, ISO/IEC 11179, 8183, PROV and OpenLineage. Reuses DMMM IdentifierType and DMMMMetadata. Not normative ISO conformance.</xs:documentation>
+    <xs:documentation>MLDG-MM v0.4 — E01–E11; adds local data quality profile informed by ISO/IEC 5259-2/-3/-4; not normative ISO conformance.</xs:documentation>
   </xs:annotation>
   <xs:import namespace="https://example.org/dmmm" schemaLocation="DMMM_Core.xsd"/>
   <xs:simpleType name="ArtifactKindEnum">
@@ -219,6 +219,83 @@
       <xs:element name="ExpectedDatatypeName" type="ml:DatatypeNameEnum" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
+  <xs:simpleType name="QualityCharacteristicEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="COMPLETENESS"/>
+      <xs:enumeration value="DOMAIN_CONFORMANCE"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MeasurementMethodEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="NON_MISSING_RATIO_V1"/>
+      <xs:enumeration value="DOMAIN_MATCH_RATIO_V1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MeasurementUnitEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="RATIO"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="OperatorEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="GE"/>
+      <xs:enumeration value="LE"/>
+      <xs:enumeration value="EQ"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AssessmentResultEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="PASS"/>
+      <xs:enumeration value="FAIL"/>
+      <xs:enumeration value="NOT_EVALUABLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Ratio">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MeasuredRatio">
+    <xs:restriction base="ml:Ratio">
+      <xs:fractionDigits value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="QualityMetricType">
+    <xs:sequence>
+      <xs:element name="MetricIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="Name" type="ml:NonEmptyText"/>
+      <xs:element name="QualityCharacteristic" type="ml:QualityCharacteristicEnum"/>
+      <xs:element name="MeasurementMethod" type="ml:MeasurementMethodEnum"/>
+      <xs:element name="Unit" type="ml:MeasurementUnitEnum"/>
+      <xs:element name="MethodVersion" type="xs:positiveInteger"/>
+      <xs:element name="Description" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="QualityRuleType">
+    <xs:sequence>
+      <xs:element name="RuleIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="MetricRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DatasetRef" type="dmmm:IdentifierType"/>
+      <xs:element name="FieldRef" type="dmmm:IdentifierType" minOccurs="0"/>
+      <xs:element name="Operator" type="ml:OperatorEnum"/>
+      <xs:element name="Threshold" type="ml:Ratio"/>
+      <xs:element name="Description" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="QualityAssessmentType">
+    <xs:sequence>
+      <xs:element name="AssessmentIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="RuleRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ExecutionRef" type="dmmm:IdentifierType"/>
+      <xs:element name="AssessedAt" type="xs:dateTime"/>
+      <xs:element name="Numerator" type="xs:nonNegativeInteger"/>
+      <xs:element name="Denominator" type="xs:nonNegativeInteger"/>
+      <xs:element name="MeasuredValue" type="ml:MeasuredRatio" minOccurs="0"/>
+      <xs:element name="Result" type="ml:AssessmentResultEnum"/>
+      <xs:element name="EvidenceRef" type="xs:anyURI" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
   <xs:element name="MLDGMetadata">
     <xs:complexType>
       <xs:sequence>
@@ -230,6 +307,9 @@
         <xs:element name="DatasetField" type="ml:DatasetFieldType" minOccurs="0" maxOccurs="unbounded"/>
         <xs:element name="DatasetMapping" type="ml:DatasetMappingType" minOccurs="0" maxOccurs="unbounded"/>
         <xs:element name="AttributeUsage" type="ml:AttributeUsageType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="QualityMetric" type="ml:QualityMetricType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="QualityRule" type="ml:QualityRuleType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="QualityAssessment" type="ml:QualityAssessmentType" minOccurs="0" maxOccurs="unbounded"/>
       </xs:sequence>
     </xs:complexType>
     <xs:key name="ContextKey">
@@ -264,6 +344,18 @@
       <xs:selector xpath="ml:AttributeUsage"/>
       <xs:field xpath="ml:UsageIdentifier"/>
     </xs:key>
+    <xs:key name="MetricKey">
+      <xs:selector xpath="ml:QualityMetric"/>
+      <xs:field xpath="ml:MetricIdentifier"/>
+    </xs:key>
+    <xs:key name="RuleKey">
+      <xs:selector xpath="ml:QualityRule"/>
+      <xs:field xpath="ml:RuleIdentifier"/>
+    </xs:key>
+    <xs:key name="AssessmentKey">
+      <xs:selector xpath="ml:QualityAssessment"/>
+      <xs:field xpath="ml:AssessmentIdentifier"/>
+    </xs:key>
     <xs:unique name="ArtifactFamilyVersion">
       <xs:selector xpath="ml:MLArtifact"/>
       <xs:field xpath="ml:LogicalArtifactIdentifier"/>
@@ -295,6 +387,11 @@
       <xs:field xpath="ml:InputEventRef"/>
       <xs:field xpath="ml:FieldRef"/>
       <xs:field xpath="ml:UsageRole"/>
+    </xs:unique>
+    <xs:unique name="AssessmentRuleTime">
+      <xs:selector xpath="ml:QualityAssessment"/>
+      <xs:field xpath="ml:RuleRef"/>
+      <xs:field xpath="ml:AssessedAt"/>
     </xs:unique>
     <xs:keyref name="ArtifactToContext" refer="ml:ContextKey">
       <xs:selector xpath="ml:MLArtifact"/>
@@ -347,6 +444,26 @@
     <xs:keyref name="UsageToEvent" refer="ml:EventKey">
       <xs:selector xpath="ml:AttributeUsage"/>
       <xs:field xpath="ml:InputEventRef"/>
+    </xs:keyref>
+    <xs:keyref name="RuleToMetric" refer="ml:MetricKey">
+      <xs:selector xpath="ml:QualityRule"/>
+      <xs:field xpath="ml:MetricRef"/>
+    </xs:keyref>
+    <xs:keyref name="RuleToDataset" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:QualityRule"/>
+      <xs:field xpath="ml:DatasetRef"/>
+    </xs:keyref>
+    <xs:keyref name="RuleToField" refer="ml:FieldKey">
+      <xs:selector xpath="ml:QualityRule"/>
+      <xs:field xpath="ml:FieldRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssessmentToRule" refer="ml:RuleKey">
+      <xs:selector xpath="ml:QualityAssessment"/>
+      <xs:field xpath="ml:RuleRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssessmentToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:QualityAssessment"/>
+      <xs:field xpath="ml:ExecutionRef"/>
     </xs:keyref>
   </xs:element>
 </xs:schema>

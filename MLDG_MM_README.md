@@ -1,14 +1,14 @@
-# MLDG-MM v0.3 — Lifecycle & Provenance
+# MLDG-MM v0.4 — Data Quality Management
 
-Aşama 5.3; 8 domain entity, 8 DMMM entity; 16/23 hedef kavram. DMMM v0.4.1 değişmedi. XSD 1.0 yapısı v0.2 ile aynı; v0.3 yaşam döngüsü kuralları Python'da eklenmiştir. Ana XML, önceki kayıtları koruyarak preparation → training → evaluation zincirini örnekler. Bütün kayıtlar sentetiktir.
+Aşama 5.4: 11 domain + 8 DMMM entity. E09–E11 QualityMetric, QualityRule, QualityAssessment eklendi. DMMM v0.4.1 ve önceki domain kuralları korundu. Sentetik kalite değerlendirmeleri; gerçek CSV veya ML eğitimi yok. ISO/IEC 5259'dan yararlanılan yerel profil.
 
 ## Mevcut DMMM_Core klasörüne geçiş
 
-1. v0.2 yedeği al veya Git commit oluştur.
-2. Kökte `MLDG_MM.xsd`, `MLDG_MM_Example.xml`, `MLDG_MM_README.md` dosyalarını değiştir. DMMM dosyaları ve `requirements-mldg.txt` aynı kalır.
-3. `docs/MLDG_MM_v0.3_Implementation.md` ekle; diğer belgeleri koru.
-4. `tests/validate_mldg.py`, `tests/run_tests.py`, `tests/mldg_test_results.txt`, `tests/mldg_test_results.json` dosyalarını değiştir. `check_core_import.py` aynı; core_import_checks.txt yeniden üretilebilir.
-5. `tests/fixtures/` geri ekleme. Eski `tests/Invalid_*.xml`, `tests/validate.py`, `tests/test_results.txt` DMMM'ye aittir, koru. UML Overview değişmedi.
+1. v0.3 yedeği al veya Git commit oluştur.
+2. Kökte MLDG_MM.xsd, MLDG_MM_Example.xml, MLDG_MM_README.md değiştir. DMMM dosyaları, requirements-mldg.txt aynı kalır.
+3. docs/MLDG_MM_v0.4_Implementation.md ekle. Önceki belgeleri koru.
+4. tests/validate_mldg.py, tests/run_tests.py, tests/mldg_test_results.txt, tests/mldg_test_results.json değiştir. check_core_import.py aynı; core_import_checks.txt yeniden üretilebilir.
+5. tests/fixtures/ geri ekleme. Eski tests/Invalid_*.xml, tests/validate.py, tests/test_results.txt DMMM'ye aittir; koru. UML overview aynı.
 
 ## Çalıştırma
 
@@ -17,12 +17,12 @@ source .venv/bin/activate
 python tests/validate_mldg.py
 python tests/run_tests.py
 python tests/check_core_import.py
-# Mevcut eski DMMM_Core klasörüne birleştirildikten sonra:
+# Mevcut orijinal DMMM_Core projesinde:
 python tests/validate.py
 ```
 
-Bağımsız ZIP için gerekirse `python3 -m venv .venv` ve `python -m pip install -r requirements-mldg.txt`. Ana doğrulama mesajı `OK: XSD and v0.3 semantic checks passed`. Testler `47/47`, `58/58`, `30/30` → `135/135 tests passed`; ek core/import `3/3 ancillary checks passed`.
+Bağımsız paket için gerekirse `python3 -m venv .venv` ve `python -m pip install -r requirements-mldg.txt`. Beklenen domain sonucu `OK: XSD and v0.4 semantic checks passed`; testler 47/47 + 58/58 + 30/30 + 64/64 = 199/199; ek kontroller 3/3. Orijinal 13 negatif DMMM dosyası bağımsız ZIP'te bulunmaz.
 
-`--keep-failures` beklenmedik test sonuçlarını `tests/failures/` altında saklar. Varsayılan testler geçici XML üretir ve temizler. `fixtures/` klasörü oluşturulmaz. Ana XML içindeki DMMM snapshot'larını rastgele formatter ile değiştirme; canonical hash whitespace/prefix değişikliklerinden etkilenebilir.
+Test XML'leri geçici klasörde üretilir; `--keep-failures` beklenmedik hataları tests/failures altında saklayabilir. Ana XML snapshot'larını rastgele formatlama; hash etkilenebilir.
 
-Ayrıntı: `docs/MLDG_MM_v0.3_Implementation.md`. v0.4 kalite, v0.5 yönetişim, v0.6 impact analysis. ISO normatif uyum, gerçek ML işlemi ve DMMM'nin eski negatif test paketinin burada eksiksiz yürütümü iddia edilmez.
+Kalite FAIL doğru kayıt ise geçerli XML'dir. Kesin oran ile karar, altı basamaklı yuvarlanmış oran ile gösterim. v0.5 yönetişim katmanı, v0.6 impact analysis. Ayrıntı: docs/MLDG_MM_v0.4_Implementation.md.

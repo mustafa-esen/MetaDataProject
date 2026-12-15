@@ -1,4 +1,4 @@
-"""v0.1/v0.2 regression + v0.3 tests; temporary XML fixtures only."""
+"""v0.1–v0.3 regression + v0.4 tests; temporary XML fixtures only."""
 from pathlib import Path
 from copy import deepcopy
 import json
@@ -199,9 +199,16 @@ def v02_cases():
     yield 'v02_expected_type_pair_incomplete','SEMANTIC',lambda r:rm(item(r,'AttributeUsage'),'ExpectedDatatypeScheme')
     yield 'v02_cross_entity_id','SEMANTIC',lambda r:setv(item(r,'DatasetMapping'),'MappingIdentifier','DS_V1')
 
+def v03_base():
+    r=deepcopy(BASE)
+    for kind,count in [('MLExecution',4),('MLEvent',9),('QualityMetric',0),('QualityRule',0),('QualityAssessment',0)]:
+        for n in r.findall('ml:'+kind,NS)[count:]:r.remove(n)
+    return r
+
+
 def v02_base():
     """Recover the v0.2 example from the additive v0.3 example for exact regression scope."""
-    r=deepcopy(BASE)
+    r=v03_base()
     counts={'MLContext':1,'DMMMSnapshot':2,'MLArtifact':3,'MLExecution':1,'MLEvent':2,'DatasetField':4,'DatasetMapping':4,'AttributeUsage':1}
     for kind,count in counts.items():
         for n in r.findall('ml:'+kind,NS)[count:]:r.remove(n)
@@ -283,6 +290,95 @@ def v03_cases():
     yield 'v03_direct_unit_change','SEMANTIC',lambda r:direct_unit(r,'A','B'),'V03-LC-08'
     yield 'v03_complete_missing_mapped_source','SEMANTIC',lambda r:remove(r,'AttributeUsage','USE_ID_PREP'),'V03-LC-09'
 
+def v04_cases():
+    keys={'QualityMetric':'MetricIdentifier','QualityRule':'RuleIdentifier','QualityAssessment':'AssessmentIdentifier','MLExecution':'ExecutionIdentifier','MLEvent':'EventIdentifier'}
+    def find(r,k,i):
+        return next(n for n in r.findall('ml:'+k,NS) if n.findtext('ml:'+keys[k],namespaces=NS)==i)
+    def metric(r):return find(r,'QualityMetric','MET_COMPLETENESS')
+    def rule(r):return find(r,'QualityRule','QR_COMP_001')
+    def qa(r):return find(r,'QualityAssessment','QA_COMP_001')
+    def change(r,k,i,f,v):setv(find(r,k,i),f,v)
+    def numbers(r,n,d,v,result,threshold=None,op=None):
+        a=qa(r);setv(a,'Numerator',str(n));setv(a,'Denominator',str(d));setv(a,'Result',result)
+        if v is None:rm(a,'MeasuredValue')
+        else:setv(a,'MeasuredValue',str(v))
+        if threshold is not None:setv(rule(r),'Threshold',str(threshold))
+        if op is not None:setv(rule(r),'Operator',op)
+    def duplicate(r,k,ident):
+        a=find(r,k,ident);r.insert(r.index(a)+1,deepcopy(a))
+    def repeat(r,same=False):
+        a=qa(r);b=deepcopy(a);r.insert(r.index(a)+1,b);setv(b,'AssessmentIdentifier','QA_REPEAT');setv(b,'AssessedAt','2026-12-01T11:44:00+03:00' if same else '2026-12-01T08:45:00Z')
+    def invalid_input(r):
+        # Keep execution and event valid, but reference a different completed validation run.
+        setv(qa(r),'ExecutionRef','VALIDATE_002')
+    def incomplete_validation(r):
+        e=find(r,'MLExecution','VALIDATE_001');setv(e,'Status','RUNNING');rm(e,'EndTime')
+    def blank_evidence(r):add(qa(r),'EvidenceRef','  ')
+    yield 'v04_valid_all_quality_records','OK',lambda r:None,None
+    yield 'v04_valid_quality_optional_old_document','OK',lambda r:[r.remove(n) for k in ('QualityMetric','QualityRule','QualityAssessment') for n in r.findall('ml:'+k,NS)],None
+    yield 'v04_valid_zero_denominator','OK',lambda r:numbers(r,0,0,None,'NOT_EVALUABLE'),None
+    yield 'v04_valid_zero_numerator','OK',lambda r:numbers(r,0,1000,'0','FAIL'),None
+    yield 'v04_valid_boundary_ge','OK',lambda r:numbers(r,99,100,'0.99','PASS'),None
+    yield 'v04_valid_rounding_below_threshold','OK',lambda r:numbers(r,9899999,10000000,'0.990000','FAIL'),None
+    yield 'v04_valid_half_up','OK',lambda r:numbers(r,1,2000000,'0.000001','FAIL'),None
+    yield 'v04_valid_le','OK',lambda r:numbers(r,2,3,'0.666667','PASS','0.7','LE'),None
+    yield 'v04_valid_eq','OK',lambda r:numbers(r,1,2,'0.5','PASS','0.5','EQ'),None
+    yield 'v04_valid_eq_rounded_not_equal','OK',lambda r:numbers(r,1,3,'0.333333','FAIL','0.333333','EQ'),None
+    yield 'v04_valid_large_exact_counts','OK',lambda r:numbers(r,10**40-1,10**40,'1','FAIL','1','GE'),None
+    yield 'v04_valid_repeated_assessment','OK',repeat,None
+    yield 'v04_valid_evidence_uri','OK',lambda r:add(qa(r),'EvidenceRef','urn:mldg:demo:evidence:001'),None
+    yield 'v04_valid_assessed_at_offset','OK',lambda r:setv(qa(r),'AssessedAt','2026-12-01T11:44:00+03:00'),None
+    yield 'v04_duplicate_metric','XSD',lambda r:duplicate(r,'QualityMetric','MET_COMPLETENESS'),None
+    yield 'v04_duplicate_rule','XSD',lambda r:duplicate(r,'QualityRule','QR_COMP_001'),None
+    yield 'v04_duplicate_assessment','XSD',lambda r:duplicate(r,'QualityAssessment','QA_COMP_001'),None
+    yield 'v04_duplicate_rule_time','XSD',lambda r:(repeat(r),setv(find(r,'QualityAssessment','QA_REPEAT'),'AssessedAt','2026-12-01T08:44:00Z')),None
+    yield 'v04_duplicate_rule_time_utc_offset','XSD',lambda r:repeat(r,True),None
+    yield 'v04_unknown_metric_ref','XSD',lambda r:setv(rule(r),'MetricRef','MISSING'),None
+    yield 'v04_unknown_dataset_ref','XSD',lambda r:setv(rule(r),'DatasetRef','MISSING'),None
+    yield 'v04_unknown_field_ref','XSD',lambda r:setv(rule(r),'FieldRef','MISSING'),None
+    yield 'v04_unknown_rule_ref','XSD',lambda r:setv(qa(r),'RuleRef','MISSING'),None
+    yield 'v04_unknown_execution_ref','XSD',lambda r:setv(qa(r),'ExecutionRef','MISSING'),None
+    yield 'v04_unknown_characteristic','XSD',lambda r:setv(metric(r),'QualityCharacteristic','ACCURACY'),None
+    yield 'v04_unknown_method','XSD',lambda r:setv(metric(r),'MeasurementMethod','UNKNOWN'),None
+    yield 'v04_unknown_unit','XSD',lambda r:setv(metric(r),'Unit','PERCENT'),None
+    yield 'v04_unknown_operator','XSD',lambda r:setv(rule(r),'Operator','GT'),None
+    yield 'v04_unknown_result','XSD',lambda r:setv(qa(r),'Result','OK'),None
+    yield 'v04_threshold_above_one','XSD',lambda r:setv(rule(r),'Threshold','1.5'),None
+    yield 'v04_threshold_negative','XSD',lambda r:setv(rule(r),'Threshold','-0.01'),None
+    yield 'v04_negative_count','XSD',lambda r:setv(qa(r),'Numerator','-1'),None
+    yield 'v04_measured_out_of_range','XSD',lambda r:setv(qa(r),'MeasuredValue','1.01'),None
+    yield 'v04_measured_precision','XSD',lambda r:setv(qa(r),'MeasuredValue','0.1234567'),None
+    yield 'v04_missing_denominator','XSD',lambda r:rm(qa(r),'Denominator'),None
+    yield 'v04_method_version_zero','XSD',lambda r:setv(metric(r),'MethodVersion','0'),None
+    yield 'v04_cross_type_id','SEMANTIC',lambda r:setv(qa(r),'AssessmentIdentifier','DS_V1'),'ID'
+    yield 'v04_method_mismatch','SEMANTIC',lambda r:setv(metric(r),'MeasurementMethod','DOMAIN_MATCH_RATIO_V1'),'BR-09'
+    yield 'v04_unsupported_method_version','SEMANTIC',lambda r:setv(metric(r),'MethodVersion','2'),'BR-09'
+    yield 'v04_blank_metric_description','SEMANTIC',lambda r:setv(metric(r),'Description','  '),'BR-09'
+    yield 'v04_blank_rule_description','SEMANTIC',lambda r:setv(rule(r),'Description','  '),'BR-10'
+    yield 'v04_model_target','SEMANTIC',lambda r:setv(rule(r),'DatasetRef','MODEL_V1'),'BR-10'
+    yield 'v04_missing_field','SEMANTIC',lambda r:rm(rule(r),'FieldRef'),'BR-10'
+    yield 'v04_wrong_field_version','SEMANTIC',lambda r:setv(rule(r),'FieldRef','F_SPEND_V2'),'BR-10'
+    yield 'v04_wrong_execution_type','SEMANTIC',lambda r:setv(qa(r),'ExecutionRef','TRAIN_001'),'BR-11'
+    yield 'v04_incomplete_validation','SEMANTIC',incomplete_validation,'BR-11'
+    yield 'v04_missing_dataset_input','SEMANTIC',invalid_input,'BR-11'
+    yield 'v04_assessed_before_start','SEMANTIC',lambda r:setv(qa(r),'AssessedAt','2026-12-01T08:34:59Z'),'BR-11'
+    yield 'v04_assessed_after_end','SEMANTIC',lambda r:setv(qa(r),'AssessedAt','2026-12-01T08:45:01Z'),'BR-11'
+    yield 'v04_assessed_before_input','SEMANTIC',lambda r:change(r,'MLEvent','EV_VALID_001','EventTime','2026-12-01T08:44:01Z'),'BR-11'
+    yield 'v04_timezone_missing','SEMANTIC',lambda r:setv(qa(r),'AssessedAt','2026-12-01T08:44:00'),'TIME'
+    yield 'v04_blank_evidence','SEMANTIC',blank_evidence,'BR-11'
+    yield 'v04_numerator_exceeds_denominator','SEMANTIC',lambda r:setv(qa(r),'Numerator','1001'),'BR-11'
+    yield 'v04_zero_denominator_pass','SEMANTIC',lambda r:numbers(r,0,0,None,'PASS'),'BR-11'
+    yield 'v04_zero_denominator_measured','SEMANTIC',lambda r:numbers(r,0,0,'0','NOT_EVALUABLE'),'BR-11'
+    yield 'v04_zero_denominator_positive_numerator','SEMANTIC',lambda r:numbers(r,1,0,None,'NOT_EVALUABLE'),'BR-11'
+    yield 'v04_missing_measured','SEMANTIC',lambda r:rm(qa(r),'MeasuredValue'),'BR-11'
+    yield 'v04_wrong_measured','SEMANTIC',lambda r:setv(qa(r),'MeasuredValue','0.98'),'BR-11'
+    yield 'v04_false_pass','SEMANTIC',lambda r:numbers(r,980,1000,'0.98','PASS'),'BR-11'
+    yield 'v04_false_fail','SEMANTIC',lambda r:setv(qa(r),'Result','FAIL'),'BR-11'
+    yield 'v04_nonzero_not_evaluable','SEMANTIC',lambda r:setv(qa(r),'Result','NOT_EVALUABLE'),'BR-11'
+    yield 'v04_rounded_false_pass','SEMANTIC',lambda r:numbers(r,9899999,10000000,'0.99','PASS'),'BR-11'
+    yield 'v04_eq_false_pass','SEMANTIC',lambda r:numbers(r,1,3,'0.333333','PASS','0.333333','EQ'),'BR-11'
+    yield 'v04_le_false_pass','SEMANTIC',lambda r:numbers(r,3,4,'0.75','PASS','0.7','LE'),'BR-11'
+
 def regression_base():
     r=v02_base()
     # Preserve v0.1 test assumptions (two artifacts, one execution), while validating the current v0.2 schema.
@@ -295,7 +391,7 @@ def main():
     schema=E.XMLSchema(E.parse(str(ROOT/'MLDG_MM.xsd'),parser()));results=[]
     with TemporaryDirectory(prefix='mldg-tests-') as tmp:
         folder=Path(tmp);rbase=regression_base()
-        for group,base,collection in [('v0.1 regression',rbase,cases()),('v0.2 regression',v02_base(),v02_cases()),('v0.3',BASE,v03_cases())]:
+        for group,base,collection in [('v0.1 regression',rbase,cases()),('v0.2 regression',v02_base(),v02_cases()),('v0.3 regression',v03_base(),v03_cases()),('v0.4',BASE,v04_cases())]:
             for case in collection:
                 name,expected,mutate=case[:3]; rule=case[3] if len(case)>3 else None
                 r=deepcopy(base);mutate(r);path=folder/(name+'.xml');E.ElementTree(r).write(str(path),encoding='UTF-8',xml_declaration=True,pretty_print=True)
@@ -305,7 +401,7 @@ def main():
                 results.append(dict(group=group,test=name,expected=expected,actual=layer,passed=passed,message=msg,expected_rule=rule))
         path=folder/'invalid_doctype.xml';path.write_bytes(b'<!DOCTYPE ml:MLDGMetadata []>\n'+E.tostring(BASE));ok,layer,msg=validate_file(path,schema);results.append(dict(group='v0.1 regression',test='invalid_doctype',expected='XML',actual=layer,passed=not ok and layer=='XML',message=msg))
     lines=[f"{'PASS' if r['passed'] else 'FAIL'} | {r['group']} | {r['test']} | expected={r['expected']} actual={r['actual']} | {r['message']}" for r in results]
-    for group in ('v0.1 regression','v0.2 regression','v0.3'):
+    for group in ('v0.1 regression','v0.2 regression','v0.3 regression','v0.4'):
         group_results=[r for r in results if r['group']==group];lines.append(f"{group}: {sum(r['passed'] for r in group_results)}/{len(group_results)} passed")
     total=sum(r['passed'] for r in results);lines.append(f'{total}/{len(results)} tests passed')
     print('\n'.join(lines));(ROOT/'tests'/'mldg_test_results.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8');(ROOT/'tests'/'mldg_test_results.json').write_text(json.dumps(results,indent=2),encoding='utf-8');return 0 if total==len(results) else 1

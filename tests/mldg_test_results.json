@@ -5,7 +5,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -14,7 +14,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -23,7 +23,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -32,7 +32,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -41,7 +41,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -50,7 +50,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -59,7 +59,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -68,7 +68,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -77,7 +77,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_artifact_ref.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}EventToArtifact'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_artifact_ref.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}EventToArtifact'.",
     "expected_rule": null
   },
   {
@@ -86,7 +86,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_execution_ref.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}EventToExecution'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_execution_ref.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}EventToExecution'.",
     "expected_rule": null
   },
   {
@@ -95,7 +95,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_artifact_context.xml:99:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}ArtifactToContext'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_artifact_context.xml:99:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}ArtifactToContext'.",
     "expected_rule": null
   },
   {
@@ -104,7 +104,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_execution_context.xml:127:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}ExecutionToContext'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_execution_context.xml:127:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}ExecutionToContext'.",
     "expected_rule": null
   },
   {
@@ -113,7 +113,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_event_id.xml:145:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': Duplicate key-sequence ['EV_INPUT_001'] in key identity-constraint '{https://example.org/mldg-mm}EventKey'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_event_id.xml:145:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': Duplicate key-sequence ['EV_INPUT_001'] in key identity-constraint '{https://example.org/mldg-mm}EventKey'.",
     "expected_rule": null
   },
   {
@@ -122,7 +122,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_context_id.xml:10:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLContext': Duplicate key-sequence ['EXP_PURCHASE_PREDICTION'] in key identity-constraint '{https://example.org/mldg-mm}ContextKey'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_context_id.xml:10:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLContext': Duplicate key-sequence ['EXP_PURCHASE_PREDICTION'] in key identity-constraint '{https://example.org/mldg-mm}ContextKey'.",
     "expected_rule": null
   },
   {
@@ -131,7 +131,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_artifact_id.xml:115:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': Duplicate key-sequence ['DS_V1'] in key identity-constraint '{https://example.org/mldg-mm}ArtifactKey'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_artifact_id.xml:115:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': Duplicate key-sequence ['DS_V1'] in key identity-constraint '{https://example.org/mldg-mm}ArtifactKey'.",
     "expected_rule": null
   },
   {
@@ -140,7 +140,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_execution_id.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': Duplicate key-sequence ['TRAIN_001'] in key identity-constraint '{https://example.org/mldg-mm}ExecutionKey'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_execution_id.xml:136:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': Duplicate key-sequence ['TRAIN_001'] in key identity-constraint '{https://example.org/mldg-mm}ExecutionKey'.",
     "expected_rule": null
   },
   {
@@ -149,7 +149,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_family_version.xml:115:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': Duplicate key-sequence ['CUSTOMER_DATASET', '1'] in unique identity-constraint '{https://example.org/mldg-mm}ArtifactFamilyVersion'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_family_version.xml:115:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLArtifact': Duplicate key-sequence ['CUSTOMER_DATASET', '1'] in unique identity-constraint '{https://example.org/mldg-mm}ArtifactFamilyVersion'.",
     "expected_rule": null
   },
   {
@@ -158,7 +158,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_duplicate_event_tuple.xml:145:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': Duplicate key-sequence ['DS_V1', 'TRAIN_001', 'INPUT'] in unique identity-constraint '{https://example.org/mldg-mm}EventTuple'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_duplicate_event_tuple.xml:145:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLEvent': Duplicate key-sequence ['DS_V1', 'TRAIN_001', 'INPUT'] in unique identity-constraint '{https://example.org/mldg-mm}EventTuple'.",
     "expected_rule": null
   },
   {
@@ -167,7 +167,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_direction.xml:140:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}Direction': Warning: No precomputed value available, the value was either invalid or something strange happened.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_direction.xml:140:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}Direction': Warning: No precomputed value available, the value was either invalid or something strange happened.",
     "expected_rule": null
   },
   {
@@ -176,7 +176,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_artifact_kind.xml:103:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}ArtifactKind': [facet 'enumeration'] The value 'TABLE' is not an element of the set {'DATASET', 'TRAINED_MODEL', 'EVALUATION_RESULT'}.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_artifact_kind.xml:103:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}ArtifactKind': [facet 'enumeration'] The value 'TABLE' is not an element of the set {'DATASET', 'TRAINED_MODEL', 'EVALUATION_RESULT'}.",
     "expected_rule": null
   },
   {
@@ -185,7 +185,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_zero_version.xml:102:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}Version': Warning: No precomputed value available, the value was either invalid or something strange happened.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_zero_version.xml:102:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}Version': Warning: No precomputed value available, the value was either invalid or something strange happened.",
     "expected_rule": null
   },
   {
@@ -194,7 +194,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_blank_identifier.xml:127:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': No match found for key-sequence ['EXP_PURCHASE_PREDICTION'] of keyref '{https://example.org/mldg-mm}ExecutionToContext'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_blank_identifier.xml:127:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}MLExecution': No match found for key-sequence ['EXP_PURCHASE_PREDICTION'] of keyref '{https://example.org/mldg-mm}ExecutionToContext'.",
     "expected_rule": null
   },
   {
@@ -203,7 +203,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_required_name.xml:5:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}ContextKind': This element is not expected. Expected is ( {https://example.org/mldg-mm}Name ).",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_required_name.xml:5:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}ContextKind': This element is not expected. Expected is ( {https://example.org/mldg-mm}Name ).",
     "expected_rule": null
   },
   {
@@ -212,7 +212,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_datetime.xml:132:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{https://example.org/mldg-mm}StartTime': 'yesterday' is not a valid value of the atomic type 'xs:dateTime'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_datetime.xml:132:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{https://example.org/mldg-mm}StartTime': 'yesterday' is not a valid value of the atomic type 'xs:dateTime'.",
     "expected_rule": null
   },
   {
@@ -221,7 +221,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/invalid_no_context.xml:3:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}DMMMSnapshot': This element is not expected. Expected is ( {https://example.org/mldg-mm}MLContext ).",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/invalid_no_context.xml:3:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}DMMMSnapshot': This element is not expected. Expected is ( {https://example.org/mldg-mm}MLContext ).",
     "expected_rule": null
   },
   {
@@ -419,7 +419,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -428,7 +428,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -437,7 +437,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -446,7 +446,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -455,7 +455,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -464,7 +464,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -473,7 +473,7 @@
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
@@ -482,7 +482,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_snapshot.xml:199:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetBinding': No match found for key-sequence ['S404'] of keyref '{https://example.org/mldg-mm}BindingToSnapshot'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_snapshot.xml:199:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetBinding': No match found for key-sequence ['S404'] of keyref '{https://example.org/mldg-mm}BindingToSnapshot'.",
     "expected_rule": null
   },
   {
@@ -491,7 +491,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_snapshot.xml:334:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSource': No match found for key-sequence ['S2'] of keyref '{https://example.org/mldg-mm}MappingToSnapshot'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_snapshot.xml:334:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSource': No match found for key-sequence ['S2'] of keyref '{https://example.org/mldg-mm}MappingToSnapshot'.",
     "expected_rule": null
   },
   {
@@ -500,7 +500,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_snapshot_series_version.xml:99:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSnapshot': Duplicate key-sequence ['CUSTOMER_METADATA', '1'] in unique identity-constraint '{https://example.org/mldg-mm}SnapshotSeriesVersion'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_snapshot_series_version.xml:99:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSnapshot': Duplicate key-sequence ['CUSTOMER_METADATA', '1'] in unique identity-constraint '{https://example.org/mldg-mm}SnapshotSeriesVersion'.",
     "expected_rule": null
   },
   {
@@ -509,7 +509,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_invalid_hash_lexical.xml:16:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element '{https://example.org/mldg-mm}SHA256': [facet 'pattern'] The value 'bad' is not accepted by the pattern '[0-9a-f]{64}'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_invalid_hash_lexical.xml:16:0:ERROR:SCHEMASV:SCHEMAV_CVC_PATTERN_VALID: Element '{https://example.org/mldg-mm}SHA256': [facet 'pattern'] The value 'bad' is not accepted by the pattern '[0-9a-f]{64}'.",
     "expected_rule": null
   },
   {
@@ -518,7 +518,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_missing_imported_root.xml:10:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}DMMMSnapshot': Missing child element(s). Expected is ( {https://example.org/dmmm}DMMMMetadata ).",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_missing_imported_root.xml:10:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}DMMMSnapshot': Missing child element(s). Expected is ( {https://example.org/dmmm}DMMMMetadata ).",
     "expected_rule": null
   },
   {
@@ -527,7 +527,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_invalid_inner_core_domain.xml:40:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/dmmm}Attribute': No match found for key-sequence ['NO_DOMAIN'] of keyref '{https://example.org/dmmm}AttributeToDomain'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_invalid_inner_core_domain.xml:40:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/dmmm}Attribute': No match found for key-sequence ['NO_DOMAIN'] of keyref '{https://example.org/dmmm}AttributeToDomain'.",
     "expected_rule": null
   },
   {
@@ -536,7 +536,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_field_artifact.xml:258:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': No match found for key-sequence ['NONE'] of keyref '{https://example.org/mldg-mm}FieldToArtifact'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_field_artifact.xml:258:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': No match found for key-sequence ['NONE'] of keyref '{https://example.org/mldg-mm}FieldToArtifact'.",
     "expected_rule": null
   },
   {
@@ -545,7 +545,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_field_id.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['F_SPEND_V1'] of keyref '{https://example.org/mldg-mm}UsageToField'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_field_id.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['F_SPEND_V1'] of keyref '{https://example.org/mldg-mm}UsageToField'.",
     "expected_rule": null
   },
   {
@@ -554,7 +554,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_field_name.xml:267:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': Duplicate key-sequence ['DS_V1', 'customer_id'] in unique identity-constraint '{https://example.org/mldg-mm}FieldNameWithinDataset'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_field_name.xml:267:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': Duplicate key-sequence ['DS_V1', 'customer_id'] in unique identity-constraint '{https://example.org/mldg-mm}FieldNameWithinDataset'.",
     "expected_rule": null
   },
   {
@@ -563,7 +563,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_logical_field.xml:267:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': Duplicate key-sequence ['DS_V1', 'LF_ID'] in unique identity-constraint '{https://example.org/mldg-mm}LogicalFieldWithinDataset'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_logical_field.xml:267:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetField': Duplicate key-sequence ['DS_V1', 'LF_ID'] in unique identity-constraint '{https://example.org/mldg-mm}LogicalFieldWithinDataset'.",
     "expected_rule": null
   },
   {
@@ -572,7 +572,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_invalid_datatype.xml:264:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}DatatypeName': [facet 'enumeration'] The value 'VARCHAR' is not an element of the set {'STRING', 'INTEGER', 'DECIMAL', 'FLOAT', 'BOOLEAN', 'DATE', 'DATETIME'}.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_invalid_datatype.xml:264:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}DatatypeName': [facet 'enumeration'] The value 'VARCHAR' is not an element of the set {'STRING', 'INTEGER', 'DECIMAL', 'FLOAT', 'BOOLEAN', 'DATE', 'DATETIME'}.",
     "expected_rule": null
   },
   {
@@ -581,7 +581,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_mapping_target.xml:298:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['NONE'] of keyref '{https://example.org/mldg-mm}MappingToTarget'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_mapping_target.xml:298:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['NONE'] of keyref '{https://example.org/mldg-mm}MappingToTarget'.",
     "expected_rule": null
   },
   {
@@ -590,7 +590,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_mapping_snapshot.xml:301:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSource': No match found for key-sequence ['S404'] of keyref '{https://example.org/mldg-mm}MappingToSnapshot'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_mapping_snapshot.xml:301:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DMMMSource': No match found for key-sequence ['S404'] of keyref '{https://example.org/mldg-mm}MappingToSnapshot'.",
     "expected_rule": null
   },
   {
@@ -599,7 +599,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_source_field.xml:320:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['F404'] of keyref '{https://example.org/mldg-mm}MappingToSourceField'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_source_field.xml:320:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['F404'] of keyref '{https://example.org/mldg-mm}MappingToSourceField'.",
     "expected_rule": null
   },
   {
@@ -608,7 +608,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_both_source_choices.xml:307:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}SourceFieldRef': This element is not expected. Expected is ( {https://example.org/mldg-mm}TransformationKind ).",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_both_source_choices.xml:307:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}SourceFieldRef': This element is not expected. Expected is ( {https://example.org/mldg-mm}TransformationKind ).",
     "expected_rule": null
   },
   {
@@ -617,7 +617,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_no_source_choice.xml:301:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}TransformationKind': This element is not expected. Expected is one of ( {https://example.org/mldg-mm}DMMMSource, {https://example.org/mldg-mm}SourceFieldRef ).",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_no_source_choice.xml:301:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}TransformationKind': This element is not expected. Expected is one of ( {https://example.org/mldg-mm}DMMMSource, {https://example.org/mldg-mm}SourceFieldRef ).",
     "expected_rule": null
   },
   {
@@ -626,7 +626,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_mapping_execution.xml:298:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['E404'] of keyref '{https://example.org/mldg-mm}MappingToExecution'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_mapping_execution.xml:298:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}DatasetMapping': No match found for key-sequence ['E404'] of keyref '{https://example.org/mldg-mm}MappingToExecution'.",
     "expected_rule": null
   },
   {
@@ -635,7 +635,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_usage_field.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['F404'] of keyref '{https://example.org/mldg-mm}UsageToField'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_usage_field.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['F404'] of keyref '{https://example.org/mldg-mm}UsageToField'.",
     "expected_rule": null
   },
   {
@@ -644,7 +644,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_usage_execution.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['E404'] of keyref '{https://example.org/mldg-mm}UsageToExecution'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_usage_execution.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['E404'] of keyref '{https://example.org/mldg-mm}UsageToExecution'.",
     "expected_rule": null
   },
   {
@@ -653,7 +653,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_unknown_usage_event.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['EV404'] of keyref '{https://example.org/mldg-mm}UsageToEvent'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_unknown_usage_event.xml:343:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': No match found for key-sequence ['EV404'] of keyref '{https://example.org/mldg-mm}UsageToEvent'.",
     "expected_rule": null
   },
   {
@@ -662,7 +662,7 @@
     "expected": "XSD",
     "actual": "XSD",
     "passed": true,
-    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-lf02vq0i/v02_duplicate_usage_tuple.xml:352:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': Duplicate key-sequence ['EV_INPUT_001', 'F_SPEND_V1', 'FEATURE'] in unique identity-constraint '{https://example.org/mldg-mm}UsageTuple'.",
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v02_duplicate_usage_tuple.xml:352:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}AttributeUsage': Duplicate key-sequence ['EV_INPUT_001', 'F_SPEND_V1', 'FEATURE'] in unique identity-constraint '{https://example.org/mldg-mm}UsageTuple'.",
     "expected_rule": null
   },
   {
@@ -936,115 +936,115 @@
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_multistage_pipeline",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_unknown_event_times",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_equal_artifact_version_times",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_equal_snapshot_version_times",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_version_gaps",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_retired_historical_use",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_partial_mapping_coverage",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_unknown_mapping_coverage",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_forward_family_derivation",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_direct_equal_length",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_acquisition_output",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_valid_expected_type_difference",
     "expected": "OK",
     "actual": "OK",
     "passed": true,
-    "message": "XSD and v0.3 semantic checks passed",
+    "message": "XSD and v0.4 semantic checks passed",
     "expected_rule": null
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_artifact_version_time_reversed",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1053,7 +1053,7 @@
     "expected_rule": "V03-LC-01"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_snapshot_version_time_reversed",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1062,7 +1062,7 @@
     "expected_rule": "V03-LC-02"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_unknown_input_after_end",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1071,7 +1071,7 @@
     "expected_rule": "V03-LC-03"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_unknown_input_before_production",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1080,7 +1080,7 @@
     "expected_rule": "V03-LC-03"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_evaluation_result_wrong_producer",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1089,7 +1089,7 @@
     "expected_rule": "V03-LC-04"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_acquisition_missing_output",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1098,7 +1098,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_preparation_missing_input",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1107,7 +1107,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_preparation_missing_output",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1116,7 +1116,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_evaluation_missing_dataset",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1125,7 +1125,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_evaluation_missing_model",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1134,7 +1134,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_evaluation_missing_result",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1143,7 +1143,7 @@
     "expected_rule": "V03-LC-05"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_training_missing_feature",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1152,7 +1152,7 @@
     "expected_rule": "V03-LC-06"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_training_label_only",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1161,7 +1161,7 @@
     "expected_rule": "V03-LC-06"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_backward_family_derivation",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1170,7 +1170,7 @@
     "expected_rule": "V03-LC-07"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_direct_datatype_change",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1179,7 +1179,7 @@
     "expected_rule": "V03-LC-08"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_direct_length_change",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1188,7 +1188,7 @@
     "expected_rule": "V03-LC-08"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_direct_unit_change",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
@@ -1197,13 +1197,589 @@
     "expected_rule": "V03-LC-08"
   },
   {
-    "group": "v0.3",
+    "group": "v0.3 regression",
     "test": "v03_complete_missing_mapped_source",
     "expected": "SEMANTIC",
     "actual": "SEMANTIC",
     "passed": true,
     "message": "V03-LC-09: MAP_ID_PREP: mapped source absent from COMPLETE input usage declaration",
     "expected_rule": "V03-LC-09"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_all_quality_records",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_quality_optional_old_document",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_zero_denominator",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_zero_numerator",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_boundary_ge",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_rounding_below_threshold",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_half_up",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_le",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_eq",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_eq_rounded_not_equal",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_large_exact_counts",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_repeated_assessment",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_evidence_uri",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_valid_assessed_at_offset",
+    "expected": "OK",
+    "actual": "OK",
+    "passed": true,
+    "message": "XSD and v0.4 semantic checks passed",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_duplicate_metric",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_duplicate_metric.xml:597:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityMetric': Duplicate key-sequence ['MET_COMPLETENESS'] in key identity-constraint '{https://example.org/mldg-mm}MetricKey'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_duplicate_rule",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_duplicate_rule.xml:615:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityRule': Duplicate key-sequence ['QR_COMP_001'] in key identity-constraint '{https://example.org/mldg-mm}RuleKey'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_duplicate_assessment",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_duplicate_assessment.xml:670:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityAssessment': Duplicate key-sequence ['QA_COMP_001'] in key identity-constraint '{https://example.org/mldg-mm}AssessmentKey'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_duplicate_rule_time",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_duplicate_rule_time.xml:670:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityAssessment': Duplicate key-sequence ['QR_COMP_001', '2026-12-01T08:44:00Z'] in unique identity-constraint '{https://example.org/mldg-mm}AssessmentRuleTime'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_duplicate_rule_time_utc_offset",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_duplicate_rule_time_utc_offset.xml:670:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityAssessment': Duplicate key-sequence ['QR_COMP_001', '2026-12-01T08:44:00Z'] in unique identity-constraint '{https://example.org/mldg-mm}AssessmentRuleTime'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_metric_ref",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_metric_ref.xml:606:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityRule': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}RuleToMetric'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_dataset_ref",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_dataset_ref.xml:606:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityRule': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}RuleToDataset'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_field_ref",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_field_ref.xml:606:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityRule': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}RuleToField'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_rule_ref",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_rule_ref.xml:660:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityAssessment': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}AssessmentToRule'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_execution_ref",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_execution_ref.xml:660:0:ERROR:SCHEMASV:SCHEMAV_CVC_IDC: Element '{https://example.org/mldg-mm}QualityAssessment': No match found for key-sequence ['MISSING'] of keyref '{https://example.org/mldg-mm}AssessmentToExecution'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_characteristic",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_characteristic.xml:591:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}QualityCharacteristic': [facet 'enumeration'] The value 'ACCURACY' is not an element of the set {'COMPLETENESS', 'DOMAIN_CONFORMANCE'}.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_method",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_method.xml:592:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}MeasurementMethod': [facet 'enumeration'] The value 'UNKNOWN' is not an element of the set {'NON_MISSING_RATIO_V1', 'DOMAIN_MATCH_RATIO_V1'}.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_unit",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_unit.xml:593:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}Unit': [facet 'enumeration'] The value 'PERCENT' is not an element of the set {'RATIO'}.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_operator",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_operator.xml:611:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}Operator': [facet 'enumeration'] The value 'GT' is not an element of the set {'GE', 'LE', 'EQ'}.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unknown_result",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_unknown_result.xml:668:0:ERROR:SCHEMASV:SCHEMAV_CVC_ENUMERATION_VALID: Element '{https://example.org/mldg-mm}Result': [facet 'enumeration'] The value 'OK' is not an element of the set {'PASS', 'FAIL', 'NOT_EVALUABLE'}.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_threshold_above_one",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_threshold_above_one.xml:612:0:ERROR:SCHEMASV:SCHEMAV_CVC_MAXINCLUSIVE_VALID: Element '{https://example.org/mldg-mm}Threshold': [facet 'maxInclusive'] The value '1.5' is greater than the maximum value allowed ('1').",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_threshold_negative",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_threshold_negative.xml:612:0:ERROR:SCHEMASV:SCHEMAV_CVC_MININCLUSIVE_VALID: Element '{https://example.org/mldg-mm}Threshold': [facet 'minInclusive'] The value '-0.01' is less than the minimum value allowed ('0').",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_negative_count",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_negative_count.xml:665:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{https://example.org/mldg-mm}Numerator': '-1' is not a valid value of the atomic type 'xs:nonNegativeInteger'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_measured_out_of_range",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_measured_out_of_range.xml:667:0:ERROR:SCHEMASV:SCHEMAV_CVC_MAXINCLUSIVE_VALID: Element '{https://example.org/mldg-mm}MeasuredValue': [facet 'maxInclusive'] The value '1.01' is greater than the maximum value allowed ('1').",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_measured_precision",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_measured_precision.xml:667:0:ERROR:SCHEMASV:SCHEMAV_CVC_FRACTIONDIGITS_VALID: Element '{https://example.org/mldg-mm}MeasuredValue': [facet 'fractionDigits'] The value '0.1234567' has more fractional digits than are allowed ('6').",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_missing_denominator",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_missing_denominator.xml:666:0:ERROR:SCHEMASV:SCHEMAV_ELEMENT_CONTENT: Element '{https://example.org/mldg-mm}MeasuredValue': This element is not expected. Expected is ( {https://example.org/mldg-mm}Denominator ).",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_method_version_zero",
+    "expected": "XSD",
+    "actual": "XSD",
+    "passed": true,
+    "message": "/var/folders/hf/xx1g198x07xd61pv8l64xkqc0000gn/T/mldg-tests-z38z5zs2/v04_method_version_zero.xml:594:0:ERROR:SCHEMASV:SCHEMAV_CVC_DATATYPE_VALID_1_2_1: Element '{https://example.org/mldg-mm}MethodVersion': '0' is not a valid value of the atomic type 'xs:positiveInteger'.",
+    "expected_rule": null
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_cross_type_id",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "ID: Domain IDs must be unique across entity types",
+    "expected_rule": "ID"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_method_mismatch",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-09: MET_COMPLETENESS: unsupported characteristic/method/version combination",
+    "expected_rule": "BR-09"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_unsupported_method_version",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-09: MET_COMPLETENESS: unsupported characteristic/method/version combination",
+    "expected_rule": "BR-09"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_blank_metric_description",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-09: MET_COMPLETENESS: blank metric description",
+    "expected_rule": "BR-09"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_blank_rule_description",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-10: QR_COMP_001: blank rule description",
+    "expected_rule": "BR-10"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_model_target",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-10: QR_COMP_001: target must be a dataset",
+    "expected_rule": "BR-10"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_missing_field",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-10: QR_COMP_001: field-level metric requires a field belonging to target dataset version",
+    "expected_rule": "BR-10"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_wrong_field_version",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-10: QR_COMP_001: field-level metric requires a field belonging to target dataset version",
+    "expected_rule": "BR-10"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_wrong_execution_type",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: assessment requires completed DATA_VALIDATION execution",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_incomplete_validation",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: assessment requires completed DATA_VALIDATION execution",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_missing_dataset_input",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: target dataset must be an INPUT of validation execution",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_assessed_before_start",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: assessed time outside execution interval",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_assessed_after_end",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: assessed time outside execution interval",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_assessed_before_input",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: assessment precedes known dataset availability/use",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_timezone_missing",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "TIME: Timezone required; supported years 0001\u20139999",
+    "expected_rule": "TIME"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_blank_evidence",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: blank evidence URI",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_numerator_exceeds_denominator",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: numerator must not exceed denominator",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_zero_denominator_pass",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: zero denominator requires NOT_EVALUABLE and no MeasuredValue",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_zero_denominator_measured",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: zero denominator requires NOT_EVALUABLE and no MeasuredValue",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_zero_denominator_positive_numerator",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: numerator must not exceed denominator",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_missing_measured",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: MeasuredValue must equal ratio rounded HALF_UP to 6 places",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_wrong_measured",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: MeasuredValue must equal ratio rounded HALF_UP to 6 places",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_false_pass",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_false_fail",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_nonzero_not_evaluable",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_rounded_false_pass",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_eq_false_pass",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
+  },
+  {
+    "group": "v0.4",
+    "test": "v04_le_false_pass",
+    "expected": "SEMANTIC",
+    "actual": "SEMANTIC",
+    "passed": true,
+    "message": "BR-11: QA_COMP_001: Result does not match exact ratio and operator/threshold",
+    "expected_rule": "BR-11"
   },
   {
     "group": "v0.1 regression",

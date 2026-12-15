@@ -1,4 +1,4 @@
-"""MLDG-MM v0.3: XSD 1.0 and local semantic rules (BR-01–08)."""
+"""MLDG-MM v0.4: XSD 1.0 and local semantic rules (BR-01–11)."""
 from pathlib import Path
 from collections import defaultdict, deque
 from datetime import date
@@ -295,6 +295,68 @@ def lifecycle_checks(doc):
             require(any(val(u,'FieldRef') == source for u in usage_by_event[eid]), 'V03-LC-09', f'{mid}: mapped source absent from COMPLETE input usage declaration')
 
 
+
+def quality_checks(doc):
+    """Local ISO/IEC 5259-inspired ratio metadata profile; no source data read."""
+    root = doc.getroot()
+    def index(kind, key):
+        return {val(n, key+'Identifier'): n for n in root.findall('ml:'+kind, NS)}
+    metrics = index('QualityMetric', 'Metric')
+    rules = index('QualityRule', 'Rule')
+    assessments = index('QualityAssessment', 'Assessment')
+    artifacts = index('MLArtifact', 'Artifact')
+    executions = index('MLExecution', 'Execution')
+    fields = index('DatasetField', 'Field')
+    events = index('MLEvent', 'Event')
+    ids = [i for ix in (metrics, rules, assessments, artifacts, executions, fields, events,
+                        index('MLContext','Context'), index('DMMMSnapshot','Snapshot'),
+                        index('DatasetMapping','Mapping'), index('AttributeUsage','Usage')) for i in ix]
+    require(len(ids)==len(set(ids)), 'ID', 'Domain IDs must be unique across entity types')
+    methods = {'COMPLETENESS':'NON_MISSING_RATIO_V1', 'DOMAIN_CONFORMANCE':'DOMAIN_MATCH_RATIO_V1'}
+    for mid, metric in metrics.items():
+        require(bool(val(metric,'Description')), 'BR-09', f'{mid}: blank metric description')
+        require(methods[val(metric,'QualityCharacteristic')]==val(metric,'MeasurementMethod')
+                and int(val(metric,'MethodVersion'))==1, 'BR-09', f'{mid}: unsupported characteristic/method/version combination')
+    for rid, rule in rules.items():
+        dataset, field = val(rule,'DatasetRef'), val(rule,'FieldRef')
+        require(bool(val(rule,'Description')), 'BR-10', f'{rid}: blank rule description')
+        require(val(artifacts[dataset],'ArtifactKind')=='DATASET', 'BR-10', f'{rid}: target must be a dataset')
+        require(field is not None and val(fields[field],'DatasetArtifactRef')==dataset,
+                'BR-10', f'{rid}: field-level metric requires a field belonging to target dataset version')
+    inputs = {(val(e,'ArtifactRef'),val(e,'ExecutionRef')): e for e in events.values() if val(e,'Direction')=='INPUT'}
+    producers = {val(e,'ArtifactRef'):e for e in events.values() if val(e,'Direction')=='OUTPUT'}
+    seen = set()
+    for aid, assessment in assessments.items():
+        rid, ex = val(assessment,'RuleRef'), val(assessment,'ExecutionRef')
+        rule, execution = rules[rid], executions[ex]
+        dataset = val(rule,'DatasetRef')
+        require(val(execution,'ExecutionType')=='DATA_VALIDATION' and val(execution,'Status')=='COMPLETED',
+                'BR-11', f'{aid}: assessment requires completed DATA_VALIDATION execution')
+        require((dataset,ex) in inputs, 'BR-11', f'{aid}: target dataset must be an INPUT of validation execution')
+        t = instant(val(assessment,'AssessedAt'))
+        require(instant(val(execution,'StartTime'))<=t<=instant(val(execution,'EndTime')), 'BR-11', f'{aid}: assessed time outside execution interval')
+        # Known lower bounds: an assessment cannot precede the dataset or its declared use.
+        input_time = instant(val(inputs[dataset,ex],'EventTime'))
+        output_time = instant(val(producers[dataset],'EventTime')) if dataset in producers else None
+        require(all(x is None or x<=t for x in (input_time,output_time,instant(val(artifacts[dataset],'CreatedAt')))),
+                'BR-11', f'{aid}: assessment precedes known dataset availability/use')
+        require((rid,t) not in seen, 'BR-11', f'{aid}: duplicate rule/UTC assessment instant')
+        seen.add((rid,t))
+        require(val(assessment,'EvidenceRef') is None or bool(val(assessment,'EvidenceRef')), 'BR-11', f'{aid}: blank evidence URI')
+        n,d = int(val(assessment,'Numerator')),int(val(assessment,'Denominator'))
+        measured, result = val(assessment,'MeasuredValue'), val(assessment,'Result')
+        require(0<=n<=d,'BR-11',f'{aid}: numerator must not exceed denominator')
+        if d==0:
+            require(measured is None and result=='NOT_EVALUABLE','BR-11',f'{aid}: zero denominator requires NOT_EVALUABLE and no MeasuredValue')
+            continue
+        exact = Fraction(n,d)
+        # Exact integer ROUND_HALF_UP to six fractional digits (nonnegative ratio).
+        rounded = Fraction((2*n*1_000_000+d)//(2*d),1_000_000)
+        require(measured is not None and Fraction(measured)==rounded,'BR-11',f'{aid}: MeasuredValue must equal ratio rounded HALF_UP to 6 places')
+        threshold = Fraction(val(rule,'Threshold'))
+        passed = {'GE':exact>=threshold,'LE':exact<=threshold,'EQ':exact==threshold}[val(rule,'Operator')]
+        require(result==('PASS' if passed else 'FAIL'),'BR-11',f'{aid}: Result does not match exact ratio and operator/threshold')
+
 def validate_file(path, schema=None):
     if schema is None:
         schema=etree.XMLSchema(etree.parse(str(ROOT/'MLDG_MM.xsd'),parser()))
@@ -308,8 +370,9 @@ def validate_file(path, schema=None):
         semantic_checks(doc)
         dependency_checks(doc)
         lifecycle_checks(doc)
+        quality_checks(doc)
     except (ValueError, etree.C14NError) as exc:return False,'SEMANTIC',str(exc)
-    return True,'OK','XSD and v0.3 semantic checks passed'
+    return True,'OK','XSD and v0.4 semantic checks passed'
 
 
 def main():
