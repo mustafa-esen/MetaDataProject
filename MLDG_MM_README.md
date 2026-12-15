@@ -1,14 +1,14 @@
-# MLDG-MM v0.5 — Data Governance Management
+# MLDG-MM v0.6 — Automated Impact Analysis
 
-Aşama 5.5: 15 domain + 8 DMMM entity. E12–E15 ResponsibleParty, ResponsibilityAssignment, GovernancePolicy, PolicyDecision eklendi. 276/276 domain testi, 3/3 ek kontrol başarılı. DMMM v0.4.1 ve önceki kayıtlar korundu. Yerel metadata yönetişim profili; gerçek pipeline enforcement veya normatif ISO uygunluğu değil.
+23 entity (8 DMMM + 15 domain) korunur. v0.5 XSD ve XML değişmedi. v0.6 Python analiz sürümüdür; 276/276 domain doğrulama, 43/43 impact analysis testi, 3/3 DMMM/import kontrolü başarılı. Yeni dependency yok. Potansiyel etki raporu salt okunur; gerçek model eğitimi, pipeline enforcement ve tam ISO uygunluğu değildir.
 
 ## Mevcut DMMM_Core klasörüne geçiş
 
-1. v0.4 yedeği al veya Git commit oluştur.
-2. Kökte MLDG_MM.xsd, MLDG_MM_Example.xml, MLDG_MM_README.md değiştir. XSD ve XML birlikte güncellenmeli: v0.5 yeni zorunlu owner/operator koşulları getirir. DMMM dosyaları ve requirements-mldg.txt korunur.
-3. docs/MLDG_MM_v0.5_Implementation.md ekle. Önceki belgeleri koru.
-4. tests/validate_mldg.py, tests/run_tests.py, tests/mldg_test_results.txt, tests/mldg_test_results.json değiştir. check_core_import.py aynı; core_import_checks.txt yeniden üretilebilir.
-5. tests/fixtures/ geri ekleme. Orijinal tests/Invalid_*.xml, tests/validate.py, tests/test_results.txt DMMM'ye aittir; koru. UML overview aynı.
+1. Mevcut v0.5 yedeğini veya Git commit'ini koru.
+2. Kökte `impact_analysis.py` ekle, `MLDG_MM_README.md` güncelle.
+3. `tests/test_impact_analysis.py` ekle; mevcut testleri ve eski DMMM `Invalid_*.xml` dosyalarını koru. `fixtures/` geri ekleme.
+4. `docs/MLDG_MM_v0.6_Implementation.md` ekle; `docs/MLDG_MM_v0.6_Example_Impact.json` örnek rapor, isteğe bağlı.
+5. XSD, ana XML, validator ve run_tests.py değiştirilmedi; yeniden kopyalamana gerek yok.
 
 ## Çalıştırma
 
@@ -16,11 +16,20 @@ Aşama 5.5: 15 domain + 8 DMMM entity. E12–E15 ResponsibleParty, Responsibilit
 source .venv/bin/activate
 python tests/validate_mldg.py
 python tests/run_tests.py
+python tests/test_impact_analysis.py
 python tests/check_core_import.py
-# Mevcut orijinal DMMM_Core projesinde:
+# Kullanıcının eski DMMM_Core klasöründe ayrıca:
 python tests/validate.py
 ```
 
-Bağımsız ZIP için gerekirse `python3 -m venv .venv` ve `python -m pip install -r requirements-mldg.txt`. Beklenen sonuç `OK: XSD and v0.5 semantic checks passed`; domain testleri 47+58+30+64+77=276/276; ek kontroller 3/3. Orijinal 13 negatif DMMM dosyası bağımsız pakette yoktur. Önceki regresyon fixture'larına yeni zorunlu roller otomatik eklenir, politikalar eklenmez; v0.5 testleri tam yönetişim örneğini kullanır. XML'ler geçici klasörde üretilir, `--keep-failures` beklenmedik hataları tests/failures altında saklayabilir. Snapshot içeriğini rastgele formatlama, hash etkilenebilir.
+Bağımsız paket için gerekirse `python3 -m venv .venv` ve `python -m pip install -r requirements-mldg.txt`. Beklenen ana doğrulama mesajı `OK: XSD and v0.5 semantic checks passed`; schema/validator sürümü 0.5 olarak kalır. Orijinal 13 negatif DMMM testi bu ZIP'te bulunmuyor.
 
-Ana örnek: DS_V1 APPROVED, DS_V2 REJECTED (TRAIN_RAW_003 PLANNED), DS_PREP_V1 APPROVED. v0.6 impact analysis; ayrıntılar docs/MLDG_MM_v0.5_Implementation.md.
+## Etki analizi
+
+```bash
+python impact_analysis.py dataset DS_V1 DS_V2
+python impact_analysis.py --json impact_report.json dataset DS_V1 DS_V2
+python impact_analysis.py snapshot S1 S2 ML_PURCHASE_DATA CUSTOMER total_spending
+```
+
+`--xml path.xml` ile başka uygun XML seçilebilir; genel seçenekler alt komuttan önce yazılır. JSON mevcut dosyanın üzerine yazmaz. Sonuçlar belgelenmiş/eksik/kaba potansiyel kanıtlar olarak ayrılır. Ayrıntı ve sınırlılıklar `docs/MLDG_MM_v0.6_Implementation.md`.
