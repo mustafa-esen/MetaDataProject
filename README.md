@@ -10,8 +10,12 @@ Bu paket, **Guy Tozer (1999), Appendix B** çerçevesindeki seçilmiş sekiz DMM
 - `tests/Invalid_*.xml`: Beklenen hataları gösteren örnekler.
 - `tests/validate.py`: XSD ve ek iş kurallarını kontrol eder.
 - `tests/test_results.txt`: Çalıştırılmış test raporu.
-- `diagrams/DMMM_Cekirdek_Alt_Model.{png,svg,dot,mmd}`: Düzeltilmiş kavramsal şema; başlık yalnızca “DMMM Çekirdek Alt Model”.
+- `diagrams/MLDG_MM_UML_Overview.png`: Bütünleşik metamodel genel görünümü; ayrı ayrıntılı DMMM diyagramı final dokümantasyon aşamasında eklenecek.
 - `docs/UML_XSD_Uyumluluk_ve_Sinirlar.md`: Uygulanan/ertelenen ilişkiler ve gerekçeler.
+
+## RC1 bakım notu
+
+Şema v0.4.1 olarak korunur. Ortak XML parser ve semantik kurallar `tests/xml_common.py` içinde bulunur. `ORDER_ID_DOMAIN` standalone örneklerde sipariş kimliklerini müşteri kimliği değer alanından ayırır. Geçerli örnek XML'ler güncellenmiştir; önceki 13 negatif fixture korunmuştur. Detaylar: `docs/MLDG_MM_v1.0_RC1_Hardening.md`.
 
 ## Kullanım
 

@@ -2,44 +2,18 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parent.parent
-NS = {'d': 'https://example.org/dmmm'}
-SCHEMA = etree.XMLSchema(etree.parse(str(ROOT / 'DMMM_Core.xsd')))
+from xml_common import NS, parser, parse_checked, dmmm_checks
+SCHEMA = etree.XMLSchema(etree.parse(str(ROOT / 'DMMM_Core.xsd'), parser()))
 
 
 def semantic_checks(doc):
-    entities = {
-        e.findtext('d:EntityIdentifier', namespaces=NS): {
-            a.findtext('d:AttributeIdentifier', namespaces=NS)
-            for a in e.findall('d:Attribute', namespaces=NS)
-        }
-        for e in doc.findall('.//d:Entity', namespaces=NS)
-    }
-    for item in doc.findall('.//d:DataModelAttribute', namespaces=NS):
-        ent = item.findtext('d:EntityIdentifier', namespaces=NS)
-        attr = item.findtext('d:AttributeIdentifier', namespaces=NS)
-        if attr not in entities.get(ent, set()):
-            raise ValueError(f'DATA_MODEL_ATTRIBUTE refers to missing {ent}.{attr}')
-
-    for domain in doc.findall('.//d:Domain', namespaces=NS):
-        ent = domain.findtext('d:ValueCheckingEntityIdentifier', namespaces=NS)
-        attr = domain.findtext('d:ValueCheckingAttributeIdentifier', namespaces=NS)
-        # XSD also ensures these fields occur together; duplicated here to clarify the rule.
-        if (ent is None) != (attr is None):
-            raise ValueError('Value checking entity and attribute must occur together')
-        if ent is not None and attr not in entities.get(ent, set()):
-            raise ValueError(f'DOMAIN value checking refers to missing {ent}.{attr}')
-
-    for rel in doc.findall('.//d:Relationship', namespaces=NS):
-        dependent_min = int(rel.findtext('d:DependentCardinalityMinimum', namespaces=NS))
-        dependent_max = rel.findtext('d:DependentCardinalityMaximum', namespaces=NS)
-        if dependent_max is not None and dependent_min > int(dependent_max):
-            raise ValueError('Dependent cardinality minimum exceeds maximum')
+    dmmm_checks(doc.getroot(), 'DMMM-SEM')
 
 
 def validate_file(path):
     try:
-        doc = etree.parse(str(path))
-    except etree.XMLSyntaxError as exc:
+        doc = parse_checked(path, 'd', 'DMMMMetadata')
+    except (etree.XMLSyntaxError, OSError, ValueError) as exc:
         return False, 'XML', str(exc)
     if not SCHEMA.validate(doc):
         return False, 'XSD', str(SCHEMA.error_log.last_error)

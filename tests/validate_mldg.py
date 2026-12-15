@@ -1,4 +1,4 @@
-"""MLDG-MM v0.5: XSD 1.0 and local semantic rules (BR-01–15)."""
+"""MLDG-MM v1.0-rc1: XSD 1.0 and hardened local semantic rules."""
 from pathlib import Path
 from collections import defaultdict, deque
 from datetime import date
@@ -9,25 +9,7 @@ import re
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parent.parent
-NS = {'ml': 'https://example.org/mldg-mm', 'd': 'https://example.org/dmmm'}
-
-
-def parser():
-    return etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True)
-
-
-def token(s):
-    return re.sub(r'[\x20\t\r\n]+', ' ', s).strip(' ')
-
-
-def val(node, name):
-    s = node.findtext('ml:' + name, namespaces=NS)
-    return None if s is None else token(s)
-
-
-def require(condition, rule, message):
-    if not condition:
-        raise ValueError(f'{rule}: {message}')
+from xml_common import NS, parser, token, value as val, references, require, parse_checked, dmmm_checks
 
 
 def instant(s):
@@ -114,24 +96,7 @@ def semantic_checks(doc):
 
 
 def core_snapshot_checks(node):
-    """Scope-local adapter for original DMMM semantic checks; xs:token normalization."""
-    def dval(n, k):
-        v=n.findtext('d:'+k,namespaces=NS)
-        return None if v is None else token(v)
-    entities={dval(e,'EntityIdentifier'):{dval(a,'AttributeIdentifier') for a in e.findall('d:Attribute',NS)} for e in node.findall('d:Entity',NS)}
-    for m in node.findall('d:DataModelAttribute',NS):
-        ent,attr=dval(m,'EntityIdentifier'),dval(m,'AttributeIdentifier')
-        require(attr in entities.get(ent,set()),'BR-05',f'DMMM model attribute missing: {ent}.{attr}')
-    for d in node.findall('d:Domain',NS):
-        ent,attr=dval(d,'ValueCheckingEntityIdentifier'),dval(d,'ValueCheckingAttributeIdentifier')
-        require((ent is None)==(attr is None),'BR-05','DMMM value-check pair incomplete')
-        require(ent is None or attr in entities.get(ent,set()),'BR-05','DMMM value-check attribute missing')
-    for r in node.findall('d:Relationship',NS):
-        lo,hi=dval(r,'DependentCardinalityMinimum'),dval(r,'DependentCardinalityMaximum')
-        require(hi is None or int(lo)<=int(hi),'BR-05','DMMM dependent cardinality min exceeds max')
-    models={dval(m,'DataModelIdentifier') for m in node.findall('d:DataModel',NS)}
-    members={tuple(dval(m,k) for k in ('DataModelIdentifier','EntityIdentifier','AttributeIdentifier')) for m in node.findall('d:DataModelAttribute',NS)}
-    return models,members
+    return dmmm_checks(node)
 
 
 def snapshot_digest(node):
@@ -294,6 +259,12 @@ def lifecycle_checks(doc):
         if val(ev,'UsageCoverage') == 'COMPLETE':
             require(any(val(u,'FieldRef') == source for u in usage_by_event[eid]), 'V03-LC-09', f'{mid}: mapped source absent from COMPLETE input usage declaration')
 
+    # RC1 local policy: bound metadata must already exist at dataset creation.
+    for aid, a in artifacts.items():
+        if val(a, 'ArtifactKind') == 'DATASET':
+            sid = val(a.find('ml:DatasetBinding', NS), 'SnapshotRef')
+            require(instant(val(snapshots[sid], 'CreatedAt')) <= instant(val(a, 'CreatedAt')),
+                    'RC1-LC-01', f'{aid}: snapshot {sid} created after dataset')
 
 
 def quality_checks(doc):
@@ -377,7 +348,7 @@ def governance_checks(doc):
                        index('AttributeUsage','Usage'), index('QualityMetric','Metric')) for i in ix]
     require(len(ids)==len(set(ids)), 'ID', 'Domain IDs must be unique across entity types')
     def refs(n, name):
-        return [token(x.text or '') for x in n.findall('ml:'+name,NS)]
+        return references(n, name)
     def interval(n, start, end, code, ident):
         a,b=instant(val(n,start)),instant(val(n,end))
         require(b is None or a<b,code,f'{ident}: invalid half-open interval')
@@ -483,9 +454,8 @@ def validate_file(path, schema=None):
     if schema is None:
         schema=etree.XMLSchema(etree.parse(str(ROOT/'MLDG_MM.xsd'),parser()))
     try:
-        doc=etree.parse(str(path),parser())
-        if doc.docinfo.doctype:return False,'XML','DOCTYPE not allowed'
-    except (etree.XMLSyntaxError,OSError) as exc:
+        doc=parse_checked(path, 'ml', 'MLDGMetadata')
+    except (etree.XMLSyntaxError,OSError,ValueError) as exc:
         return False,'XML',str(exc)
     if not schema.validate(doc):return False,'XSD',str(schema.error_log.last_error)
     try:
@@ -495,7 +465,7 @@ def validate_file(path, schema=None):
         quality_checks(doc)
         governance_checks(doc)
     except (ValueError, etree.C14NError) as exc:return False,'SEMANTIC',str(exc)
-    return True,'OK','XSD and v0.5 semantic checks passed'
+    return True,'OK','XSD and v1.0-rc1 semantic checks passed'
 
 
 def main():

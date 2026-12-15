@@ -118,7 +118,7 @@ class ImpactTests(unittest.TestCase):
         before=E.tostring(self.doc);self.assertEqual(self.report,self.an.dataset('DS_V1','DS_V2'));self.assertEqual(before,E.tostring(self.doc))
     def test_33_bad_xsd(self):
         with TemporaryDirectory() as tmp:
-            p=Path(tmp)/'bad.xml';p.write_text('<bad/>')
+            p=Path(tmp)/'bad.xml';p.write_text('<ml:MLDGMetadata xmlns:ml="https://example.org/mldg-mm"><ml:Unexpected/></ml:MLDGMetadata>')
             with self.assertRaises(E.DocumentInvalid):load_validated(p)
     def test_34_bad_semantic(self):
         with self.assertRaisesRegex(ValueError,'BR-05'):

@@ -191,7 +191,7 @@ def v02_cases():
     yield 'v02_mapping_wrong_output','SEMANTIC',wrong_execution
     yield 'v02_self_mapping','SEMANTIC',lambda r:srcfield(r,2,'F_ID_V2')
     def wrong_context(r):
-        local_copy(r);c=clone(r,'MLContext');setv(c,'ContextIdentifier','EXP_OTHER');setv(item(r,'MLArtifact',2),'ContextRef','EXP_OTHER')
+        local_copy(r);c=clone(r,'MLContext');setv(c,'ContextIdentifier','EXP_OTHER');setv(item(r,'MLArtifact',2),'ContextRef','EXP_OTHER');setv(item(r,'MLArtifact',2),'LogicalArtifactIdentifier','OTHER_DATASET_FAMILY')
     # Cross-context event is rejected by the inherited BR-04 earlier than mapping.
     yield 'v02_cross_context_transformation','SEMANTIC',wrong_context
     yield 'v02_missing_usage_coverage','SEMANTIC',lambda r:rm(item(r,'MLEvent'),'UsageCoverage')
@@ -246,7 +246,10 @@ def v03_cases():
         before(find(r,'DatasetField','F_ID_V2'),'Unit',a,'Nullable');before(find(r,'DatasetField','F_ID_PREP'),'Unit',b,'Nullable')
     yield 'v03_valid_multistage_pipeline','OK',lambda r:None,None
     yield 'v03_valid_unknown_event_times','OK',all_unknown_times,None
-    yield 'v03_valid_equal_artifact_version_times','OK',lambda r:change(r,'MLArtifact','DS_V2','CreatedAt','2026-12-01T08:30:00Z'),None
+    def equal_artifact_times(r):
+        change(r,'MLArtifact','DS_V2','CreatedAt','2026-12-01T08:30:00Z')
+        change(r,'DMMMSnapshot','S2','CreatedAt','2026-12-01T08:10:00Z')
+    yield 'v03_valid_equal_artifact_version_times','OK',equal_artifact_times,None
     yield 'v03_valid_equal_snapshot_version_times','OK',lambda r:change(r,'DMMMSnapshot','S2','CreatedAt','2026-12-01T08:10:00Z'),None
     yield 'v03_valid_version_gaps','OK',version_gaps,None
     yield 'v03_valid_retired_historical_use','OK',retired_history,None
@@ -531,6 +534,60 @@ def v05_cases():
     yield 'v05_new_policy_requires_new_approval','SEMANTIC',no_policy_boundary,'BR-15'
 
 
+# Expected rule families for pre-v0.3 tests, fixed from reviewed v0.6 baseline.
+LEGACY_RULES = {'invalid_blank_description': 'BR-02',
+ 'invalid_blank_uri': 'BR-01',
+ 'invalid_missing_timezone': 'TIME',
+ 'invalid_time_order': 'BR-02',
+ 'invalid_running_with_end': 'BR-02',
+ 'invalid_completed_without_start': 'BR-02',
+ 'invalid_planned_event': 'BR-03',
+ 'invalid_completed_no_input': 'BR-02',
+ 'invalid_completed_no_output': 'BR-02',
+ 'invalid_cross_context': 'BR-04',
+ 'invalid_cross_type_id': 'ID',
+ 'invalid_external_producer': 'BR-01',
+ 'invalid_local_no_producer': 'BR-01',
+ 'invalid_event_outside_time': 'BR-03',
+ 'invalid_input_before_creation': 'BR-03',
+ 'invalid_wrong_model_producer': 'BR-01',
+ 'invalid_coverage_output': 'BR-03',
+ 'invalid_family_kind_change': 'BR-01',
+ 'invalid_same_input_output': 'BR-03',
+ 'invalid_multiple_producers': 'BR-01',
+ 'invalid_dependency_cycle': 'BR-03',
+ 'v02_snapshot_hash_mismatch': 'BR-05',
+ 'v02_unsupported_schema_version': 'BR-05',
+ 'v02_invalid_inner_core_attribute': 'BR-05',
+ 'v02_invalid_inner_core_cardinality': 'BR-05',
+ 'v02_invalid_inner_value_check': 'BR-05',
+ 'v02_missing_dataset_binding': 'BR-01',
+ 'v02_model_cannot_bind_dataset': 'BR-01',
+ 'v02_missing_selected_model': 'BR-01',
+ 'v02_dataset_without_fields': 'BR-01',
+ 'v02_field_on_model': 'BR-06',
+ 'v02_missing_decimal_scale': 'BR-06',
+ 'v02_scale_exceeds_precision': 'BR-06',
+ 'v02_precision_on_string': 'BR-06',
+ 'v02_length_on_decimal': 'BR-06',
+ 'v02_wrong_source_snapshot': 'BR-07',
+ 'v02_missing_source_membership': 'BR-07',
+ 'v02_wrong_source_model': 'BR-07',
+ 'v02_source_exists_only_in_other_snapshot': 'BR-07',
+ 'v02_cast_without_description': 'BR-07',
+ 'v02_duplicate_mapping': 'BR-07',
+ 'v02_mapping_without_execution': 'BR-07',
+ 'v02_mapping_wrong_output': 'BR-07',
+ 'v02_self_mapping': 'BR-07',
+ 'v02_cross_context_transformation': 'BR-04',
+ 'v02_missing_usage_coverage': 'BR-03',
+ 'v02_usage_on_output': 'BR-08',
+ 'v02_usage_wrong_dataset': 'BR-08',
+ 'v02_usage_wrong_execution': 'BR-08',
+ 'v02_expected_type_pair_incomplete': 'BR-08',
+ 'v02_cross_entity_id': 'ID'}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--keep-failures',action='store_true',help='Save only unexpected failures under tests/failures');args=p.parse_args()
     schema=E.XMLSchema(E.parse(str(ROOT/'MLDG_MM.xsd'),parser()));results=[]
@@ -538,7 +595,9 @@ def main():
         folder=Path(tmp);rbase=regression_base()
         for group,base,collection in [('v0.1 regression',rbase,cases()),('v0.2 regression',v02_base(),v02_cases()),('v0.3 regression',v03_base(),v03_cases()),('v0.4 regression',BASE,v04_cases()),('v0.5',GOV_BASE,v05_cases())]:
             for case in collection:
-                name,expected,mutate=case[:3]; rule=case[3] if len(case)>3 else None
+                name,expected,mutate=case[:3]; rule=case[3] if len(case)>3 else LEGACY_RULES.get(name)
+                if expected == 'SEMANTIC' and rule is None:
+                    raise AssertionError(f'Missing expected rule for {name}')
                 r=deepcopy(base);mutate(r)
                 if group!='v0.5':regression_governance(r)
                 path=folder/(name+'.xml');E.ElementTree(r).write(str(path),encoding='UTF-8',xml_declaration=True,pretty_print=True)

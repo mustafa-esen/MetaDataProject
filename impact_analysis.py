@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'tests'))
 from validate_mldg import (NS, parser, token, val, semantic_checks,
                            dependency_checks, lifecycle_checks, quality_checks,
                            governance_checks)
+from xml_common import parse_checked, value, references
 
 REP = ('DatatypeScheme', 'DatatypeName', 'Precision', 'Scale', 'Length', 'Nullable', 'Unit')
 KINDS = {'MLArtifact':'Artifact', 'MLExecution':'Execution', 'MLEvent':'Event',
@@ -22,9 +23,7 @@ KINDS = {'MLArtifact':'Artifact', 'MLExecution':'Execution', 'MLEvent':'Event',
 
 def load_validated(path):
     """Validate the same parsed tree that is analyzed; never resolve external entities."""
-    doc = etree.parse(str(path), parser())
-    if doc.docinfo.doctype:
-        raise ValueError('DOCTYPE not allowed')
+    doc = parse_checked(path, 'ml', 'MLDGMetadata')
     schema = etree.XMLSchema(etree.parse(str(ROOT / 'MLDG_MM.xsd'), parser()))
     schema.assertValid(doc)
     for check in (semantic_checks, dependency_checks, lifecycle_checks, quality_checks, governance_checks):
@@ -44,14 +43,11 @@ def representation(field):
 
 
 def dval(node, key):
-    if node is None:
-        return None
-    text = node.findtext('d:' + key, namespaces=NS)
-    return None if text is None else token(text)
+    return value(node, key, 'd')
 
 
 def refs(node, key):
-    return [token(n.text) for n in node.findall('ml:' + key, NS)]
+    return references(node, key)
 
 
 def diff(a, b):
