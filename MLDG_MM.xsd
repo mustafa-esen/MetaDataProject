@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/mldg-mm" elementFormDefault="qualified" version="0.4">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ml="https://example.org/mldg-mm" xmlns:dmmm="https://example.org/dmmm" targetNamespace="https://example.org/mldg-mm" elementFormDefault="qualified" version="0.5">
   <xs:annotation>
-    <xs:documentation>MLDG-MM v0.4 — E01–E11; adds local data quality profile informed by ISO/IEC 5259-2/-3/-4; not normative ISO conformance.</xs:documentation>
+    <xs:documentation>MLDG-MM v0.5 — E01–E15; local governance profile informed by ISO/IEC 38505 and 5259-5; not normative ISO conformance.</xs:documentation>
   </xs:annotation>
   <xs:import namespace="https://example.org/dmmm" schemaLocation="DMMM_Core.xsd"/>
   <xs:simpleType name="ArtifactKindEnum">
@@ -296,6 +296,88 @@
       <xs:element name="EvidenceRef" type="xs:anyURI" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
+  <xs:simpleType name="PartyKindEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="PERSON"/>
+      <xs:enumeration value="TEAM"/>
+      <xs:enumeration value="ORGANIZATION"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RoleEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="OWNER"/>
+      <xs:enumeration value="STEWARD"/>
+      <xs:enumeration value="OPERATOR"/>
+      <xs:enumeration value="APPROVER"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PolicyExecutionTypeEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="MODEL_TRAINING"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DecisionModeEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="ALL_RULES_PASS"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DecisionEnum">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="APPROVED"/>
+      <xs:enumeration value="REJECTED"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ResponsiblePartyType">
+    <xs:sequence>
+      <xs:element name="PartyIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="PartyKind" type="ml:PartyKindEnum"/>
+      <xs:element name="Name" type="ml:NonEmptyText"/>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ResponsibilityAssignmentType">
+    <xs:sequence>
+      <xs:element name="AssignmentIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="PartyRef" type="dmmm:IdentifierType"/>
+      <xs:choice>
+        <xs:element name="SnapshotRef" type="dmmm:IdentifierType"/>
+        <xs:element name="ArtifactRef" type="dmmm:IdentifierType"/>
+        <xs:element name="ExecutionRef" type="dmmm:IdentifierType"/>
+        <xs:element name="PolicyRef" type="dmmm:IdentifierType"/>
+      </xs:choice>
+      <xs:element name="Role" type="ml:RoleEnum"/>
+      <xs:element name="ValidFrom" type="xs:dateTime"/>
+      <xs:element name="ValidTo" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GovernancePolicyType">
+    <xs:sequence>
+      <xs:element name="PolicyIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="LogicalPolicyIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="Name" type="ml:NonEmptyText"/>
+      <xs:element name="Version" type="xs:positiveInteger"/>
+      <xs:element name="DatasetRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ApplicableExecutionType" type="ml:PolicyExecutionTypeEnum"/>
+      <xs:element name="RuleRef" type="dmmm:IdentifierType" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="DecisionMode" type="ml:DecisionModeEnum"/>
+      <xs:element name="EffectiveFrom" type="xs:dateTime"/>
+      <xs:element name="EffectiveTo" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="Description" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PolicyDecisionType">
+    <xs:sequence>
+      <xs:element name="DecisionIdentifier" type="dmmm:IdentifierType"/>
+      <xs:element name="PolicyRef" type="dmmm:IdentifierType"/>
+      <xs:element name="ExecutionRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DatasetRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DecidedByRef" type="dmmm:IdentifierType"/>
+      <xs:element name="DecidedAt" type="xs:dateTime"/>
+      <xs:element name="AssessmentRef" type="dmmm:IdentifierType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Decision" type="ml:DecisionEnum"/>
+      <xs:element name="Reason" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
   <xs:element name="MLDGMetadata">
     <xs:complexType>
       <xs:sequence>
@@ -310,6 +392,10 @@
         <xs:element name="QualityMetric" type="ml:QualityMetricType" minOccurs="0" maxOccurs="unbounded"/>
         <xs:element name="QualityRule" type="ml:QualityRuleType" minOccurs="0" maxOccurs="unbounded"/>
         <xs:element name="QualityAssessment" type="ml:QualityAssessmentType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="ResponsibleParty" type="ml:ResponsiblePartyType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="ResponsibilityAssignment" type="ml:ResponsibilityAssignmentType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="GovernancePolicy" type="ml:GovernancePolicyType" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="PolicyDecision" type="ml:PolicyDecisionType" minOccurs="0" maxOccurs="unbounded"/>
       </xs:sequence>
     </xs:complexType>
     <xs:key name="ContextKey">
@@ -356,6 +442,22 @@
       <xs:selector xpath="ml:QualityAssessment"/>
       <xs:field xpath="ml:AssessmentIdentifier"/>
     </xs:key>
+    <xs:key name="PartyKey">
+      <xs:selector xpath="ml:ResponsibleParty"/>
+      <xs:field xpath="ml:PartyIdentifier"/>
+    </xs:key>
+    <xs:key name="AssignmentKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:AssignmentIdentifier"/>
+    </xs:key>
+    <xs:key name="PolicyKey">
+      <xs:selector xpath="ml:GovernancePolicy"/>
+      <xs:field xpath="ml:PolicyIdentifier"/>
+    </xs:key>
+    <xs:key name="DecisionKey">
+      <xs:selector xpath="ml:PolicyDecision"/>
+      <xs:field xpath="ml:DecisionIdentifier"/>
+    </xs:key>
     <xs:unique name="ArtifactFamilyVersion">
       <xs:selector xpath="ml:MLArtifact"/>
       <xs:field xpath="ml:LogicalArtifactIdentifier"/>
@@ -392,6 +494,11 @@
       <xs:selector xpath="ml:QualityAssessment"/>
       <xs:field xpath="ml:RuleRef"/>
       <xs:field xpath="ml:AssessedAt"/>
+    </xs:unique>
+    <xs:unique name="PolicyFamilyVersion">
+      <xs:selector xpath="ml:GovernancePolicy"/>
+      <xs:field xpath="ml:LogicalPolicyIdentifier"/>
+      <xs:field xpath="ml:Version"/>
     </xs:unique>
     <xs:keyref name="ArtifactToContext" refer="ml:ContextKey">
       <xs:selector xpath="ml:MLArtifact"/>
@@ -464,6 +571,54 @@
     <xs:keyref name="AssessmentToExecution" refer="ml:ExecutionKey">
       <xs:selector xpath="ml:QualityAssessment"/>
       <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssignmentToParty" refer="ml:PartyKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:PartyRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssignmentToSnapshot" refer="ml:SnapshotKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:SnapshotRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssignmentToArtifact" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:ArtifactRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssignmentToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="AssignmentToPolicy" refer="ml:PolicyKey">
+      <xs:selector xpath="ml:ResponsibilityAssignment"/>
+      <xs:field xpath="ml:PolicyRef"/>
+    </xs:keyref>
+    <xs:keyref name="PolicyToDataset" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:GovernancePolicy"/>
+      <xs:field xpath="ml:DatasetRef"/>
+    </xs:keyref>
+    <xs:keyref name="PolicyToRule" refer="ml:RuleKey">
+      <xs:selector xpath="ml:GovernancePolicy/ml:RuleRef"/>
+      <xs:field xpath="."/>
+    </xs:keyref>
+    <xs:keyref name="DecisionToPolicy" refer="ml:PolicyKey">
+      <xs:selector xpath="ml:PolicyDecision"/>
+      <xs:field xpath="ml:PolicyRef"/>
+    </xs:keyref>
+    <xs:keyref name="DecisionToExecution" refer="ml:ExecutionKey">
+      <xs:selector xpath="ml:PolicyDecision"/>
+      <xs:field xpath="ml:ExecutionRef"/>
+    </xs:keyref>
+    <xs:keyref name="DecisionToDataset" refer="ml:ArtifactKey">
+      <xs:selector xpath="ml:PolicyDecision"/>
+      <xs:field xpath="ml:DatasetRef"/>
+    </xs:keyref>
+    <xs:keyref name="DecisionToParty" refer="ml:PartyKey">
+      <xs:selector xpath="ml:PolicyDecision"/>
+      <xs:field xpath="ml:DecidedByRef"/>
+    </xs:keyref>
+    <xs:keyref name="DecisionToAssessment" refer="ml:AssessmentKey">
+      <xs:selector xpath="ml:PolicyDecision/ml:AssessmentRef"/>
+      <xs:field xpath="."/>
     </xs:keyref>
   </xs:element>
 </xs:schema>

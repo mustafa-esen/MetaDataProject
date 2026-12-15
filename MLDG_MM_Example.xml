@@ -332,6 +332,13 @@
     <ml:EndTime>2026-12-02T08:59:00Z</ml:EndTime>
     <ml:Description>Synthetic quality assessment run; no real data was read.</ml:Description>
   </ml:MLExecution>
+  <ml:MLExecution>
+    <ml:ExecutionIdentifier>TRAIN_RAW_003</ml:ExecutionIdentifier>
+    <ml:ContextRef>EXP_PURCHASE_PREDICTION</ml:ContextRef>
+    <ml:ExecutionType>MODEL_TRAINING</ml:ExecutionType>
+    <ml:Status>PLANNED</ml:Status>
+    <ml:Description>Planned training on raw dataset DS_V2; rejected before execution.</ml:Description>
+  </ml:MLExecution>
   <ml:MLEvent>
     <ml:EventIdentifier>EV_INPUT_001</ml:EventIdentifier>
     <ml:ArtifactRef>DS_V1</ml:ArtifactRef>
@@ -717,4 +724,185 @@
     <ml:MeasuredValue>0.995</ml:MeasuredValue>
     <ml:Result>PASS</ml:Result>
   </ml:QualityAssessment>
+<ml:ResponsibleParty>
+    <ml:PartyIdentifier>DATA_SCIENCE_TEAM</ml:PartyIdentifier>
+    <ml:PartyKind>TEAM</ml:PartyKind>
+    <ml:Name>Data Science Team</ml:Name>
+  </ml:ResponsibleParty>
+  <ml:ResponsibleParty>
+    <ml:PartyIdentifier>DATA_STEWARD_01</ml:PartyIdentifier>
+    <ml:PartyKind>PERSON</ml:PartyKind>
+    <ml:Name>Example Data Steward</ml:Name>
+  </ml:ResponsibleParty>
+  <ml:ResponsibleParty>
+    <ml:PartyIdentifier>ML_ENGINEER_01</ml:PartyIdentifier>
+    <ml:PartyKind>PERSON</ml:PartyKind>
+    <ml:Name>Example ML Engineer</ml:Name>
+  </ml:ResponsibleParty>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_01</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_SCIENCE_TEAM</ml:PartyRef>
+    <ml:ArtifactRef>DS_V1</ml:ArtifactRef>
+    <ml:Role>OWNER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_02</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_SCIENCE_TEAM</ml:PartyRef>
+    <ml:ArtifactRef>DS_V2</ml:ArtifactRef>
+    <ml:Role>OWNER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_03</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_SCIENCE_TEAM</ml:PartyRef>
+    <ml:ArtifactRef>DS_PREP_V1</ml:ArtifactRef>
+    <ml:Role>OWNER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_04</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_SCIENCE_TEAM</ml:PartyRef>
+    <ml:ArtifactRef>MODEL_V1</ml:ArtifactRef>
+    <ml:Role>OWNER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_05</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_SCIENCE_TEAM</ml:PartyRef>
+    <ml:ArtifactRef>MODEL_V2</ml:ArtifactRef>
+    <ml:Role>OWNER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_06</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_STEWARD_01</ml:PartyRef>
+    <ml:SnapshotRef>S1</ml:SnapshotRef>
+    <ml:Role>STEWARD</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_07</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_STEWARD_01</ml:PartyRef>
+    <ml:SnapshotRef>S2</ml:SnapshotRef>
+    <ml:Role>STEWARD</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_08</ml:AssignmentIdentifier>
+    <ml:PartyRef>ML_ENGINEER_01</ml:PartyRef>
+    <ml:ExecutionRef>TRAIN_001</ml:ExecutionRef>
+    <ml:Role>OPERATOR</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_09</ml:AssignmentIdentifier>
+    <ml:PartyRef>ML_ENGINEER_01</ml:PartyRef>
+    <ml:ExecutionRef>TRAIN_002</ml:ExecutionRef>
+    <ml:Role>OPERATOR</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_10</ml:AssignmentIdentifier>
+    <ml:PartyRef>ML_ENGINEER_01</ml:PartyRef>
+    <ml:ExecutionRef>TRAIN_RAW_003</ml:ExecutionRef>
+    <ml:Role>OPERATOR</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_11</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_STEWARD_01</ml:PartyRef>
+    <ml:PolicyRef>POL_DS_V1</ml:PolicyRef>
+    <ml:Role>APPROVER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_12</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_STEWARD_01</ml:PartyRef>
+    <ml:PolicyRef>POL_DS_V2</ml:PolicyRef>
+    <ml:Role>APPROVER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:ResponsibilityAssignment>
+    <ml:AssignmentIdentifier>ASG_13</ml:AssignmentIdentifier>
+    <ml:PartyRef>DATA_STEWARD_01</ml:PartyRef>
+    <ml:PolicyRef>POL_DS_PREP</ml:PolicyRef>
+    <ml:Role>APPROVER</ml:Role>
+    <ml:ValidFrom>2026-12-01T08:00:00Z</ml:ValidFrom>
+  </ml:ResponsibilityAssignment>
+  <ml:GovernancePolicy>
+    <ml:PolicyIdentifier>POL_DS_V1</ml:PolicyIdentifier>
+    <ml:LogicalPolicyIdentifier>POLICY_FAMILY_DS_V1</ml:LogicalPolicyIdentifier>
+    <ml:Name>Training quality policy for DS_V1</ml:Name>
+    <ml:Version>1</ml:Version>
+    <ml:DatasetRef>DS_V1</ml:DatasetRef>
+    <ml:ApplicableExecutionType>MODEL_TRAINING</ml:ApplicableExecutionType>
+    <ml:RuleRef>QR_COMP_001</ml:RuleRef>
+    <ml:RuleRef>QR_DOMAIN_001</ml:RuleRef>
+    <ml:DecisionMode>ALL_RULES_PASS</ml:DecisionMode>
+    <ml:EffectiveFrom>2026-12-01T08:00:00Z</ml:EffectiveFrom>
+    <ml:Description>Local rule: all required quality assessments must pass before training.</ml:Description>
+  </ml:GovernancePolicy>
+  <ml:GovernancePolicy>
+    <ml:PolicyIdentifier>POL_DS_V2</ml:PolicyIdentifier>
+    <ml:LogicalPolicyIdentifier>POLICY_FAMILY_DS_V2</ml:LogicalPolicyIdentifier>
+    <ml:Name>Training quality policy for DS_V2</ml:Name>
+    <ml:Version>1</ml:Version>
+    <ml:DatasetRef>DS_V2</ml:DatasetRef>
+    <ml:ApplicableExecutionType>MODEL_TRAINING</ml:ApplicableExecutionType>
+    <ml:RuleRef>QR_COMP_002</ml:RuleRef>
+    <ml:RuleRef>QR_DOMAIN_002</ml:RuleRef>
+    <ml:DecisionMode>ALL_RULES_PASS</ml:DecisionMode>
+    <ml:EffectiveFrom>2026-12-01T08:00:00Z</ml:EffectiveFrom>
+    <ml:Description>Local rule: all required quality assessments must pass before training.</ml:Description>
+  </ml:GovernancePolicy>
+  <ml:GovernancePolicy>
+    <ml:PolicyIdentifier>POL_DS_PREP</ml:PolicyIdentifier>
+    <ml:LogicalPolicyIdentifier>POLICY_FAMILY_DS_PREP</ml:LogicalPolicyIdentifier>
+    <ml:Name>Training quality policy for DS_PREP_V1</ml:Name>
+    <ml:Version>1</ml:Version>
+    <ml:DatasetRef>DS_PREP_V1</ml:DatasetRef>
+    <ml:ApplicableExecutionType>MODEL_TRAINING</ml:ApplicableExecutionType>
+    <ml:RuleRef>QR_COMP_003</ml:RuleRef>
+    <ml:RuleRef>QR_DOMAIN_003</ml:RuleRef>
+    <ml:DecisionMode>ALL_RULES_PASS</ml:DecisionMode>
+    <ml:EffectiveFrom>2026-12-01T08:00:00Z</ml:EffectiveFrom>
+    <ml:Description>Local rule: all required quality assessments must pass before training.</ml:Description>
+  </ml:GovernancePolicy>
+  <ml:PolicyDecision>
+    <ml:DecisionIdentifier>DEC_001</ml:DecisionIdentifier>
+    <ml:PolicyRef>POL_DS_V1</ml:PolicyRef>
+    <ml:ExecutionRef>TRAIN_001</ml:ExecutionRef>
+    <ml:DatasetRef>DS_V1</ml:DatasetRef>
+    <ml:DecidedByRef>DATA_STEWARD_01</ml:DecidedByRef>
+    <ml:DecidedAt>2026-12-01T08:50:00Z</ml:DecidedAt>
+    <ml:AssessmentRef>QA_COMP_001</ml:AssessmentRef>
+    <ml:AssessmentRef>QA_DOMAIN_001</ml:AssessmentRef>
+    <ml:Decision>APPROVED</ml:Decision>
+    <ml:Reason>All quality rules passed.</ml:Reason>
+  </ml:PolicyDecision>
+  <ml:PolicyDecision>
+    <ml:DecisionIdentifier>DEC_002</ml:DecisionIdentifier>
+    <ml:PolicyRef>POL_DS_V2</ml:PolicyRef>
+    <ml:ExecutionRef>TRAIN_RAW_003</ml:ExecutionRef>
+    <ml:DatasetRef>DS_V2</ml:DatasetRef>
+    <ml:DecidedByRef>DATA_STEWARD_01</ml:DecidedByRef>
+    <ml:DecidedAt>2026-12-02T08:39:30Z</ml:DecidedAt>
+    <ml:AssessmentRef>QA_COMP_002</ml:AssessmentRef>
+    <ml:AssessmentRef>QA_DOMAIN_002</ml:AssessmentRef>
+    <ml:Decision>REJECTED</ml:Decision>
+    <ml:Reason>Raw dataset did not meet minimum quality thresholds.</ml:Reason>
+  </ml:PolicyDecision>
+  <ml:PolicyDecision>
+    <ml:DecisionIdentifier>DEC_003</ml:DecisionIdentifier>
+    <ml:PolicyRef>POL_DS_PREP</ml:PolicyRef>
+    <ml:ExecutionRef>TRAIN_002</ml:ExecutionRef>
+    <ml:DatasetRef>DS_PREP_V1</ml:DatasetRef>
+    <ml:DecidedByRef>DATA_STEWARD_01</ml:DecidedByRef>
+    <ml:DecidedAt>2026-12-02T08:59:30Z</ml:DecidedAt>
+    <ml:AssessmentRef>QA_COMP_003</ml:AssessmentRef>
+    <ml:AssessmentRef>QA_DOMAIN_003</ml:AssessmentRef>
+    <ml:Decision>APPROVED</ml:Decision>
+    <ml:Reason>All quality rules passed.</ml:Reason>
+  </ml:PolicyDecision>
 </ml:MLDGMetadata>

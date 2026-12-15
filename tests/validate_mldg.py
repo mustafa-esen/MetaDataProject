@@ -1,4 +1,4 @@
-"""MLDG-MM v0.4: XSD 1.0 and local semantic rules (BR-01–11)."""
+"""MLDG-MM v0.5: XSD 1.0 and local semantic rules (BR-01–15)."""
 from pathlib import Path
 from collections import defaultdict, deque
 from datetime import date
@@ -357,6 +357,128 @@ def quality_checks(doc):
         passed = {'GE':exact>=threshold,'LE':exact<=threshold,'EQ':exact==threshold}[val(rule,'Operator')]
         require(result==('PASS' if passed else 'FAIL'),'BR-11',f'{aid}: Result does not match exact ratio and operator/threshold')
 
+def governance_checks(doc):
+    """Local governance profile: recorded responsibilities and pre-training decisions."""
+    root = doc.getroot()
+    def index(kind, key):
+        return {val(n,key+'Identifier'):n for n in root.findall('ml:'+kind,NS)}
+    parties = index('ResponsibleParty','Party')
+    assignments = index('ResponsibilityAssignment','Assignment')
+    policies = index('GovernancePolicy','Policy')
+    decisions = index('PolicyDecision','Decision')
+    artifacts = index('MLArtifact','Artifact')
+    executions = index('MLExecution','Execution')
+    rules = index('QualityRule','Rule')
+    assessments = index('QualityAssessment','Assessment')
+    events = index('MLEvent','Event')
+    ids = [i for ix in (parties, assignments, policies, decisions, artifacts, executions, rules,
+                       assessments, events, index('MLContext','Context'), index('DMMMSnapshot','Snapshot'),
+                       index('DatasetField','Field'), index('DatasetMapping','Mapping'),
+                       index('AttributeUsage','Usage'), index('QualityMetric','Metric')) for i in ix]
+    require(len(ids)==len(set(ids)), 'ID', 'Domain IDs must be unique across entity types')
+    def refs(n, name):
+        return [token(x.text or '') for x in n.findall('ml:'+name,NS)]
+    def interval(n, start, end, code, ident):
+        a,b=instant(val(n,start)),instant(val(n,end))
+        require(b is None or a<b,code,f'{ident}: invalid half-open interval')
+        return a,b
+    def active(ab,t):
+        a,b=ab
+        return a<=t and (b is None or t<b)
+    def overlaps(ab,cd):
+        a,b=ab; c,d=cd
+        return (b is None or c<b) and (d is None or a<d)
+    for pid,p in parties.items():
+        require(val(p,'Description') is None or bool(val(p,'Description')), 'BR-12', f'{pid}: blank party description')
+    # Each record has exactly one target by XSD choice. Validate local role matrix.
+    allowed={'OWNER':{'SnapshotRef','ArtifactRef'},'STEWARD':{'SnapshotRef','ArtifactRef'},
+             'OPERATOR':{'ExecutionRef'},'APPROVER':{'PolicyRef'}}
+    roles=defaultdict(list)
+    for aid,a in assignments.items():
+        party,role=val(a,'PartyRef'),val(a,'Role')
+        kind=next(k for k in ('SnapshotRef','ArtifactRef','ExecutionRef','PolicyRef') if val(a,k) is not None)
+        target=val(a,kind)
+        require(kind in allowed[role],'BR-13',f'{aid}: role {role} incompatible with {kind}')
+        ab=interval(a,'ValidFrom','ValidTo','BR-13',aid)
+        bucket=roles[kind,target,role]
+        require(not any(p==party and overlaps(ab,other) for p,other in bucket),'BR-13',f'{aid}: overlapping assignment for same party/target/role')
+        bucket.append((party,ab))
+    def has_role(kind,target,role,t,party=None):
+        return any((party is None or p==party) and active(ab,t) for p,ab in roles[kind,target,role])
+    for aid,a in artifacts.items():
+        if val(a,'ArtifactKind')=='DATASET':
+            t=instant(val(a,'CreatedAt'))
+            require(any(has_role('ArtifactRef',aid,role,t) for role in ('OWNER','STEWARD')),
+                    'BR-13',f'{aid}: no effective dataset OWNER or STEWARD at creation')
+    for eid,e in executions.items():
+        if val(e,'ExecutionType')=='MODEL_TRAINING' and val(e,'Status')!='PLANNED':
+            t=instant(val(e,'StartTime'))
+            require(has_role('ExecutionRef',eid,'OPERATOR',t),'BR-13',f'{eid}: no effective OPERATOR at training start')
+    policy_intervals={}; policy_rules={}; policy_by_target=defaultdict(list)
+    for pid,p in policies.items():
+        ds,etype=val(p,'DatasetRef'),val(p,'ApplicableExecutionType')
+        require(val(artifacts[ds],'ArtifactKind')=='DATASET','BR-14',f'{pid}: policy target must be dataset')
+        require(bool(val(p,'Description')),'BR-14',f'{pid}: blank policy description')
+        rr=refs(p,'RuleRef');require(len(rr)==len(set(rr)),'BR-14',f'{pid}: duplicate RuleRef')
+        require(all(val(rules[r],'DatasetRef')==ds for r in rr),'BR-14',f'{pid}: quality rule targets a different dataset')
+        ab=interval(p,'EffectiveFrom','EffectiveTo','BR-14',pid)
+        bucket=policy_by_target[ds,etype]
+        require(not any(overlaps(ab,other) for _,other in bucket),'BR-14',f'{pid}: overlapping policies for same dataset/execution type')
+        bucket.append((pid,ab));policy_intervals[pid]=ab;policy_rules[pid]=set(rr)
+    by_rule=defaultdict(list)
+    for aid,a in assessments.items():
+        ex=executions[val(a,'ExecutionRef')]
+        by_rule[val(a,'RuleRef')].append((instant(val(a,'AssessedAt')),instant(val(ex,'EndTime')),aid))
+    def latest(pid,t):
+        result={}
+        for rid in policy_rules[pid]:
+            candidates=[(at,aid) for at,end,aid in by_rule[rid] if at<=t and end<=t]
+            if candidates:result[rid]=max(candidates)[1]
+        return result
+    inputs=defaultdict(set)
+    for e in events.values():
+        if val(e,'Direction')=='INPUT' and val(artifacts[val(e,'ArtifactRef')],'ArtifactKind')=='DATASET':
+            inputs[val(e,'ExecutionRef')].add(val(e,'ArtifactRef'))
+    by_target=defaultdict(list);seen=set()
+    for did,d in decisions.items():
+        pid,eid,ds,party=(val(d,k) for k in ('PolicyRef','ExecutionRef','DatasetRef','DecidedByRef'))
+        p,e=policies[pid],executions[eid];t=instant(val(d,'DecidedAt'))
+        require(bool(val(d,'Reason')),'BR-15',f'{did}: blank decision reason')
+        require(ds==val(p,'DatasetRef') and val(e,'ExecutionType')==val(p,'ApplicableExecutionType'),
+                'BR-15',f'{did}: policy/dataset/execution type mismatch')
+        require(val(artifacts[ds],'ContextRef')==val(e,'ContextRef'),'BR-15',f'{did}: cross-context decision')
+        require(instant(val(artifacts[ds],'CreatedAt'))<=t,'BR-15',f'{did}: decision predates dataset creation')
+        require(active(policy_intervals[pid],t),'BR-15',f'{did}: policy not effective at decision time')
+        require(has_role('PolicyRef',pid,'APPROVER',t,party),'BR-15',f'{did}: no effective APPROVER at decision time')
+        start=instant(val(e,'StartTime'))
+        if start is not None:
+            require(t<start,'BR-15',f'{did}: decision must precede training start')
+            require(ds in inputs[eid],'BR-15',f'{did}: decision dataset not an actual training input')
+        key=(pid,eid,ds)
+        require((*key,t) not in seen,'BR-15',f'{did}: duplicate decision UTC instant');seen.add((*key,t))
+        evidence=refs(d,'AssessmentRef'); current=latest(pid,t)
+        require(len(evidence)==len(set(evidence)),'BR-15',f'{did}: duplicate AssessmentRef')
+        require(set(evidence)<=set(current.values()),'BR-15',f'{did}: evidence not latest eligible assessment for policy rule')
+        if val(d,'Decision')=='APPROVED':
+            require(set(current)==policy_rules[pid] and set(evidence)==set(current.values()) and
+                    all(val(assessments[x],'Result')=='PASS' for x in evidence),
+                    'BR-15',f'{did}: approval requires latest PASS evidence for every rule')
+        by_target[key].append((t,did,set(evidence)))
+    for eid,e in executions.items():
+        if val(e,'ExecutionType')!='MODEL_TRAINING' or val(e,'Status')=='PLANNED':continue
+        start=instant(val(e,'StartTime'))
+        for ds in inputs[eid]:
+            for pid,ab in policy_by_target[ds,'MODEL_TRAINING']:
+                if not active(ab,start):continue
+                eligible=[(t,did,ev) for t,did,ev in by_target[pid,eid,ds] if t<start]
+                require(bool(eligible),'BR-15',f'{eid}: missing pre-start decision for active policy {pid}')
+                _,did,evidence=max(eligible,key=lambda x:x[0]); current=latest(pid,start)
+                require(val(decisions[did],'Decision')=='APPROVED','BR-15',f'{eid}: latest decision is not APPROVED')
+                require(set(current)==policy_rules[pid] and evidence==set(current.values()) and
+                        all(val(assessments[x],'Result')=='PASS' for x in evidence),
+                        'BR-15',f'{eid}: approval evidence is stale at training start; re-approval required')
+
+
 def validate_file(path, schema=None):
     if schema is None:
         schema=etree.XMLSchema(etree.parse(str(ROOT/'MLDG_MM.xsd'),parser()))
@@ -371,8 +493,9 @@ def validate_file(path, schema=None):
         dependency_checks(doc)
         lifecycle_checks(doc)
         quality_checks(doc)
+        governance_checks(doc)
     except (ValueError, etree.C14NError) as exc:return False,'SEMANTIC',str(exc)
-    return True,'OK','XSD and v0.4 semantic checks passed'
+    return True,'OK','XSD and v0.5 semantic checks passed'
 
 
 def main():
