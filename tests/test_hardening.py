@@ -43,10 +43,13 @@ class HardeningTests(unittest.TestCase):
             self.assertEqual(layer,expected,msg);self.assertEqual(ok,expected=='OK',msg)
             if rule:self.assertTrue(msg.startswith(rule),msg)
     def test_wrong_domain_root(self):
-        for p in (D,ROOT/'tests/Invalid_UnknownAttributeSemantic.xml'):
-            with self.subTest(path=p.name):
-                self.assertEqual(ml.validate_file(p)[1],'XML')
-                with self.assertRaisesRegex(ValueError,'Invalid document root'):load_validated(p)
+        from test_dmmm import case_by_name, generate
+        with tempfile.TemporaryDirectory() as tmp:
+            invalid = generate(case_by_name('Invalid_UnknownAttributeSemantic'), tmp)
+            for p in (D, invalid):
+                with self.subTest(path=p.name):
+                    self.assertEqual(ml.validate_file(p)[1],'XML')
+                    with self.assertRaisesRegex(ValueError,'Invalid document root'):load_validated(p)
     def test_wrong_core_root(self):
         self.assertEqual(core.validate_file(M)[1],'XML')
     def test_wrong_namespace(self):

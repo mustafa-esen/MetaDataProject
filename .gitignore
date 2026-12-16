@@ -1,0 +1,19 @@
+# Local Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# OS and IDE artifacts
+.DS_Store
+__MACOSX/
+._*
+# Regenerated diagnostics (not canonical example report)
+/tests/test_results.txt
+/tests/mldg_test_results.txt
+/tests/mldg_test_results.json
+/tests/core_import_checks.txt
+/tests/final_test_results.txt
+/tests/failures/
+/tests/fixtures/
+/impact_report*.json

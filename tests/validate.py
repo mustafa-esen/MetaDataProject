@@ -25,21 +25,9 @@ def validate_file(path):
 
 
 def main():
-    cases = [(ROOT / 'DMMM_Valid.xml', True), (ROOT / 'DMMM_Valid_With_ValueCheck.xml', True)]
-    cases += [(p, False) for p in sorted((ROOT / 'tests').glob('Invalid_*.xml'))]
-    passed = 0
-    report = []
-    for path, expected in cases:
-        actual, layer, message = validate_file(path)
-        ok = actual == expected
-        passed += ok
-        line = f"{'PASS' if ok else 'FAIL'} | {path.name} | expected={'accept' if expected else 'reject'} | actual={'accept' if actual else 'reject'} | layer={layer} | {message}"
-        report.append(line)
-        print(line)
-    summary = f'{passed}/{len(cases)} tests passed'
-    print(summary)
-    (ROOT / 'tests' / 'test_results.txt').write_text('\n'.join(report + [summary]) + '\n', encoding='utf-8')
-    return 0 if passed == len(cases) else 1
+    # Preserve the existing CLI while running the generated DMMM regression suite.
+    from test_dmmm import main as run_dmmm_tests
+    return run_dmmm_tests(validate_file, SCHEMA)
 
 
 if __name__ == '__main__':
